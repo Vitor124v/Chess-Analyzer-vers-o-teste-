@@ -16,7 +16,13 @@ interface Props {
 function Cell({ move, ev, active, onSelect, badge }: { move?: MoveAnalysis; ev?: MoveEvidence; active: boolean; onSelect: (p: number) => void; badge?: { title: string } }) {
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (active) ref.current?.scrollIntoView({ block: 'nearest' })
+    // Rola só a própria lista de lances. scrollIntoView também rolava a página inteira e tirava o tabuleiro da tela ao avançar lance a lance.
+    const el = ref.current
+    const box = el?.closest<HTMLElement>('.movelist')
+    if (!active || !el || !box || box.scrollHeight <= box.clientHeight) return
+    const top = el.offsetTop - box.offsetTop
+    if (top < box.scrollTop) box.scrollTop = top
+    else if (top + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + el.offsetHeight - box.clientHeight
   }, [active])
   if (!move) return <span className="move-cell empty" />
   return (
