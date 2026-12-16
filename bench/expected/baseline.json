@@ -1,0 +1,235 @@
+{
+  "manifest": {
+    "engineId": "Stockfish 19 Lite WASM",
+    "maxDepth": 24,
+    "positions": 289
+  },
+  "depthTable": {
+    "d8": {
+      "bestMoveAgree": 174,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 7.89,
+      "p95AbsWinDelta": 28.5,
+      "maxAbsWinDelta": 99.9,
+      "positionsWithDeltaOver5": 110,
+      "classDiffers": 123,
+      "movesTotal": 294,
+      "severeFlips": 17
+    },
+    "d10": {
+      "bestMoveAgree": 184,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 6.04,
+      "p95AbsWinDelta": 24.2,
+      "maxAbsWinDelta": 88.9,
+      "positionsWithDeltaOver5": 83,
+      "classDiffers": 113,
+      "movesTotal": 294,
+      "severeFlips": 14
+    },
+    "d12": {
+      "bestMoveAgree": 205,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 4.87,
+      "p95AbsWinDelta": 21.8,
+      "maxAbsWinDelta": 65.4,
+      "positionsWithDeltaOver5": 61,
+      "classDiffers": 100,
+      "movesTotal": 294,
+      "severeFlips": 14
+    },
+    "d14": {
+      "bestMoveAgree": 227,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 3.99,
+      "p95AbsWinDelta": 21.2,
+      "maxAbsWinDelta": 46.2,
+      "positionsWithDeltaOver5": 48,
+      "classDiffers": 81,
+      "movesTotal": 294,
+      "severeFlips": 11
+    },
+    "d16": {
+      "bestMoveAgree": 234,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 3.13,
+      "p95AbsWinDelta": 14.8,
+      "maxAbsWinDelta": 46.8,
+      "positionsWithDeltaOver5": 41,
+      "classDiffers": 74,
+      "movesTotal": 294,
+      "severeFlips": 9
+    },
+    "d18": {
+      "bestMoveAgree": 249,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 2.56,
+      "p95AbsWinDelta": 8.9,
+      "maxAbsWinDelta": 31.3,
+      "positionsWithDeltaOver5": 27,
+      "classDiffers": 57,
+      "movesTotal": 294,
+      "severeFlips": 5
+    },
+    "d20": {
+      "bestMoveAgree": 261,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 2.05,
+      "p95AbsWinDelta": 5.8,
+      "maxAbsWinDelta": 31.4,
+      "positionsWithDeltaOver5": 19,
+      "classDiffers": 47,
+      "movesTotal": 294,
+      "severeFlips": 4
+    },
+    "d22": {
+      "bestMoveAgree": 274,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 1.02,
+      "p95AbsWinDelta": 2.8,
+      "maxAbsWinDelta": 23.1,
+      "positionsWithDeltaOver5": 9,
+      "classDiffers": 36,
+      "movesTotal": 294,
+      "severeFlips": 2
+    }
+  },
+  "evidence": {
+    "d12": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 173,
+        "provisional": 117,
+        "unknown": 0,
+        "firmAgree": 139,
+        "provisionalAgree": 51,
+        "severeFlips": 14,
+        "severeFlipsNotFirm": 10,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 75,
+        "provisional": 47,
+        "unknown": 0,
+        "firmAgree": 62,
+        "provisionalAgree": 24,
+        "severeFlips": 10,
+        "severeFlipsNotFirm": 6,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 98,
+        "provisional": 70,
+        "unknown": 0,
+        "firmAgree": 77,
+        "provisionalAgree": 27,
+        "severeFlips": 4,
+        "severeFlipsNotFirm": 4,
+        "finalClassConsistent": 168
+      }
+    },
+    "d16": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 199,
+        "provisional": 91,
+        "unknown": 0,
+        "firmAgree": 169,
+        "provisionalAgree": 47,
+        "severeFlips": 9,
+        "severeFlipsNotFirm": 5,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 86,
+        "provisional": 36,
+        "unknown": 0,
+        "firmAgree": 74,
+        "provisionalAgree": 18,
+        "severeFlips": 7,
+        "severeFlipsNotFirm": 3,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 113,
+        "provisional": 55,
+        "unknown": 0,
+        "firmAgree": 95,
+        "provisionalAgree": 29,
+        "severeFlips": 2,
+        "severeFlipsNotFirm": 2,
+        "finalClassConsistent": 168
+      }
+    },
+    "d20": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 216,
+        "provisional": 74,
+        "unknown": 0,
+        "firmAgree": 195,
+        "provisionalAgree": 48,
+        "severeFlips": 4,
+        "severeFlipsNotFirm": 0,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 92,
+        "provisional": 30,
+        "unknown": 0,
+        "firmAgree": 86,
+        "provisionalAgree": 21,
+        "severeFlips": 2,
+        "severeFlipsNotFirm": 0,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 124,
+        "provisional": 44,
+        "unknown": 0,
+        "firmAgree": 109,
+        "provisionalAgree": 27,
+        "severeFlips": 2,
+        "severeFlipsNotFirm": 0,
+        "finalClassConsistent": 168
+      }
+    }
+  },
+  "coldVsWarmD16": {
+    "bestMoveAgree": 240,
+    "bestMoveTotal": 294,
+    "meanAbsWinDelta": 1.61,
+    "p95AbsWinDelta": 4.3,
+    "maxAbsWinDelta": 41.8,
+    "positionsWithDeltaOver5": 14,
+    "classDiffers": 56,
+    "movesTotal": 294,
+    "severeFlips": 5,
+    "positionsCompared": 285,
+    "bestMoveDiffers": 55
+  },
+  "liteVsFull": {
+    "positions": 40,
+    "reference": "Stockfish 19 completo, profundidade 20",
+    "bestMoveAgreement": {
+      "lite_d16": 28,
+      "lite_d20": 32,
+      "full_d16": 36
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+ "edgeCases": {
+  "cases": [
+   {
+    "chessjs": "rnbqkbnr/pppp1ppp/8/8/3Pp3/8/PPP1PPPP/RNBQKBNR b KQkq d3",
+    "equal": true,
+    "id": "ep01_legal_fen_preto_captura",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/pppp1ppp/8/8/3Pp3/8/PPP1PPPP/RNBQKBNR b KQkq d3"
+   },
+   {
+    "chessjs": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+    "equal": true,
+    "id": "ep02_ilegal_sem_peao_vizinho",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -"
+   },
+   {
+    "chessjs": "8/8/8/8/k2pP2R/8/8/4K3 b - -",
+    "equal": true,
+    "id": "ep03_ilegal_cravada_horizontal",
+    "kind": "ep",
+    "pythonchess": "8/8/8/8/k2pP2R/8/8/4K3 b - -"
+   },
+   {
+    "chessjs": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6",
+    "equal": true,
+    "id": "ep04_legal_jogado_brancas",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6"
+   },
+   {
+    "chessjs": "rnbqkbnr/1pp1pppp/p7/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+    "equal": true,
+    "id": "ep05_ilegal_jogado_sem_vizinho",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1pp1pppp/p7/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -"
+   },
+   {
+    "chessjs": "rnbqkbnr/ppp1pppp/8/8/P2pP3/8/1PPP1PPP/RNBQKBNR b KQkq e3",
+    "equal": true,
+    "id": "ep06_legal_jogado_pretas",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/ppp1pppp/8/8/P2pP3/8/1PPP1PPP/RNBQKBNR b KQkq e3"
+   },
+   {
+    "chessjs": "rnbqkbnr/1p1ppppp/p7/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6",
+    "equal": true,
+    "id": "ep07_legal_captura_pela_esquerda",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1p1ppppp/p7/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6"
+   },
+   {
+    "chessjs": "rnbqkbnr/1ppp1ppp/p7/3Pp3/8/8/PPP1PPPP/RNBQKBNR w KQkq e6",
+    "equal": true,
+    "id": "ep08_legal_captura_pela_direita",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1ppp1ppp/p7/3Pp3/8/8/PPP1PPPP/RNBQKBNR w KQkq e6"
+   },
+   {
+    "chessjs": "4k2b/8/8/3pP3/8/8/1K6/8 w - -",
+    "equal": true,
+    "id": "ep09_ilegal_cravada_diagonal",
+    "kind": "ep",
+    "pythonchess": "4k2b/8/8/3pP3/8/8/1K6/8 w - -"
+   },
+   {
+    "chessjs": "4k3/8/8/2KpP2q/8/8/8/8 w - -",
+    "equal": true,
+    "id": "ep11_ilegal_cravada_horizontal_brancas",
+    "kind": "ep",
+    "pythonchess": "4k3/8/8/2KpP2q/8/8/8/8 w - -"
+   },
+   {
+    "chessjs": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6",
+    "equal": true,
+    "id": "ep10_mesma_disposicao_A_com_ep",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6"
+   },
+   {
+    "chessjs": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -",
+    "equal": true,
+    "id": "ep10_mesma_disposicao_B_sem_ep",
+    "kind": "ep",
+    "pythonchess": "rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -"
+   },
+   {
+    "chessjs": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq -",
+    "equal": true,
+    "id": "ca01_completo",
+    "kind": "castle",
+    "pythonchess": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq -"
+   },
+   {
+    "chessjs": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w - -",
+    "equal": true,
+    "id": "ca02_sem_roque",
+    "kind": "castle",
+    "pythonchess": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w - -"
+   },
+   {
+    "chessjs": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w Qk -",
+    "equal": true,
+    "id": "ca03_so_Q_e_k",
+    "kind": "castle",
+    "pythonchess": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w Qk -"
+   },
+   {
+    "chessjs": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w - -",
+    "equal": true,
+    "id": "ca04_rei_move_e_volta",
+    "kind": "castle",
+    "pythonchess": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w - -"
+   },
+   {
+    "chessjs": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+    "equal": true,
+    "id": "ca05_cavalos_saem_e_voltam",
+    "kind": "castle",
+    "pythonchess": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -"
+   },
+   {
+    "chessjs": "rnbqkbnr/ppppppp1/8/7p/7P/8/PPPPPPP1/RNBQKBNR w Qq -",
+    "equal": true,
+    "id": "ca06_torre_h_move_e_volta",
+    "kind": "castle",
+    "pythonchess": "rnbqkbnr/ppppppp1/8/7p/7P/8/PPPPPPP1/RNBQKBNR w Qq -"
+   },
+   {
+    "chessjs": "rnbqkbnr/1ppppppp/8/p7/P7/8/1PPPPPPP/RNBQKBNR w Kk -",
+    "equal": true,
+    "id": "ca07_torre_a_move_e_volta",
+    "kind": "castle",
+    "pythonchess": "rnbqkbnr/1ppppppp/8/p7/P7/8/1PPPPPPP/RNBQKBNR w Kk -"
+   },
+   {
+    "chessjs": "rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -",
+    "equal": true,
+    "id": "ca08_roque_curto_brancas_jogado",
+    "kind": "castle",
+    "pythonchess": "rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -"
+   },
+   {
+    "chessjs": "2kr1bnr/pppqpppp/2n5/3p1b2/3P1B2/2N5/PPPQPPPP/2KR1BNR w - -",
+    "equal": true,
+    "id": "ca09_roque_longo_pretas_jogado",
+    "kind": "castle",
+    "pythonchess": "2kr1bnr/pppqpppp/2n5/3p1b2/3P1B2/2N5/PPPQPPPP/2KR1BNR w - -"
+   },
+   {
+    "chessjs": "B2qkbnr/p1pppppp/1pn5/8/8/6P1/PPPPPP1P/RNBQK1NR b KQk -",
+    "equal": true,
+    "id": "ca10_torre_a8_capturada_na_casa",
+    "kind": "castle",
+    "pythonchess": "B2qkbnr/p1pppppp/1pn5/8/8/6P1/PPPPPP1P/RNBQK1NR b KQk -"
+   },
+   {
+    "chessjs": "rnbqkbn1/ppppppp1/7r/7p/7P/7R/PPPPPPP1/RNBQKBN1 w Qq -",
+    "equal": true,
+    "id": "ca11_ambos_perdem_so_torre_h",
+    "kind": "castle",
+    "pythonchess": "rnbqkbn1/ppppppp1/7r/7p/7P/7R/PPPPPPP1/RNBQKBN1 w Qq -"
+   },
+   {
+    "chessjs": "r3k2r/8/8/8/8/8/8/R3K2R b Qk -",
+    "equal": true,
+    "id": "ca12_so_Q_e_k_em_FEN_vs_jogo",
+    "kind": "castle",
+    "pythonchess": "r3k2r/8/8/8/8/8/8/R3K2R b Qk -"
+   },
+   {
+    "chessjs": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K1N1 w KQkq -",
+    "equal": false,
+    "id": "in01_roque_declarado_sem_torre_h",
+    "kind": "inconsistent",
+    "pythonchess": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K1N1 w Qkq -"
+   }
+  ],
+  "castle": 12,
+  "count": 25,
+  "ep": 12,
+  "knownDivergences": [
+   "in01_roque_declarado_sem_torre_h"
+  ],
+  "samePlacementDifferentRightGivesDifferentKeys": true,
+  "unexpectedDivergences": 0
+ },
+ "games": {
+  "count": 85,
+  "divergences": 0,
+  "examples": [],
+  "holdoutUsed": false,
+  "positionsCompared": 6658
+ },
+ "inputs": {
+  "bench/etapa4/data/train.pgn": "f230335387b15601ab09438c37d7bbf3b7076ced6528f64241326c9b89ca7d22",
+  "bench/games/byrne_fischer.pgn": "db36e9e9a3666181988a6553ad2689d497718a54f6f8475b30552b06ef3c3ec0",
+  "bench/games/evergreen.pgn": "f28cdb5b8c7df5373679e47c59818226ec8007dbbc72f7f6cfb6dce83a15d097",
+  "bench/games/imortal.pgn": "63718701994b209db2438e80407f4be96378dab5a2ff9897b77afe04103c2705",
+  "bench/games/kasparov_topalov.pgn": "a6f885ae81661058aae5a3d079d5c3d9331ff80df7bff117f57cbcdc1fb7a72a",
+  "bench/games/opera.pgn": "63ce0dcb16443c164b53483403c4c5bbb593d6a032c4b0d6672871c91320c7fb",
+  "keysJsSha256": "e7c7bc33978f048327a2603fe678378eaa7a9433ec01f0bdf65b1bc65a0fddc7"
+ },
+ "pass": true,
+ "rows": {
+  "compared": 3865,
+  "divergences": 0,
+  "examples": []
+ },
+ "schemaVersion": 1,
+ "versions": {
+  "chess.js": "1.4.0",
+  "node": "v22.23.4",
+  "os": "Linux 6.18.44-fc-v726",
+  "python": "3.13.18",
+  "python-chess": "1.11.2"
+ }
+}

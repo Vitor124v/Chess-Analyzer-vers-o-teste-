@@ -1,0 +1,17 @@
+{
+  "description": "Referência de precisão: busca real do Stockfish lite (thread única) até a profundidade 24, um processo novo por posição (memória vazia). A iteração d de uma busca profunda equivale a `go depth d` em thread única; isto é verificado ao vivo em tests/bench.test.ts.",
+  "engineId": "Stockfish 19 Lite WASM",
+  "stockfishPackage": "19.0.1",
+  "sha256": {
+    "stockfish-19-lite-single.js": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a",
+    "stockfish-19-lite-single.wasm": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+    "d24-lite.jsonl": "bf8beb9e47e93d0f6cf73d86158391ef7d4b1cfa13e4b9ca1ba5da418c1922ba"
+  },
+  "hashMb": 32,
+  "threads": 1,
+  "maxDepth": 24,
+  "hashPolicy": "frio: processo novo por posição",
+  "positions": 289,
+  "incompletePositions": [],
+  "collectedOn": "2026-11-09/10"
+}

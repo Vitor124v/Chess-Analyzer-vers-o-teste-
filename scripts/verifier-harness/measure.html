@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Medição de consistência (só para testes)</title></head>
+<body>
+<script type="module">
+  // Página de TESTE (Etapa 3.5, critérios C1–C3): expõe o código real do app ao Chrome automatizado. Não faz parte do app.
+  import { VerifierInstaller, loadVerifierEngine } from '/src/core/verifier/index.ts'
+  import { analyzeGame } from '/src/core/analysis/index.ts'
+  import { createStockfishWorkerEngine } from '/src/core/engine/index.ts'
+  import { parsePgn } from '/src/core/pgn/index.ts'
+  import { selectMoves, positionsNeeded, verifyGame } from '/src/core/verification/index.ts'
+  const installer = new VerifierInstaller({
+    fetch: (...a) => fetch(...a), caches, storage: navigator.storage, baseUrl: location.origin + '/', locks: navigator.locks,
+  })
+  window.h = { installer, loadVerifierEngine, analyzeGame, createStockfishWorkerEngine, parsePgn, selectMoves, positionsNeeded, verifyGame }
+  window.ready = true
+</script>
+</body></html>

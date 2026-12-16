@@ -1,0 +1,40 @@
+[
+ {
+  "source": "brianerdelyi-ChessPGN",
+  "sourceFile": "Life and Games of Mikhail Tal.pgn",
+  "indexInFile": 40,
+  "reason": "repetida-no-conjunto",
+  "detail": "mesmos lances que fischer60-017",
+  "headers": {
+   "Result": "0-1",
+   "Event": "Bled-Zagreb-Belgrade Candidates",
+   "Site": "Bled, Zagreb & Belgrade YUG",
+   "Date": "1959.10.26",
+   "Round": "27",
+   "White": "Robert James Fischer",
+   "Black": "Mikhail Tal",
+   "ECO": "B87",
+   "WhiteElo": "?",
+   "BlackElo": "?"
+  }
+ },
+ {
+  "source": "brianerdelyi-ChessPGN",
+  "sourceFile": "Life and Games of Mikhail Tal.pgn",
+  "indexInFile": 67,
+  "reason": "repetida-no-conjunto",
+  "detail": "mesmos lances que fischer60-023",
+  "headers": {
+   "Result": "1/2-1/2",
+   "Event": "Leipzig ol (Men) fin-A",
+   "Site": "Leipzig GDR",
+   "Date": "1960.11.01",
+   "Round": "5",
+   "White": "Robert James Fischer",
+   "Black": "Mikhail Tal",
+   "ECO": "C18",
+   "WhiteElo": "?",
+   "BlackElo": "?"
+  }
+ }
+]

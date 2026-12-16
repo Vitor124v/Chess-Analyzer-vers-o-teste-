@@ -1,0 +1,116 @@
+Etapa 4.2-A (revisão 1) — relatório de integridade (seção 8.2 do planejamento v5)
+
+0. Motivo da revisão 1: auditoria independente exigiu restaurar `"tools": {"chess.js": "1.4.0", "node": "v22.23.4"}` em openings.json (planejamento v5, seção 3.1), com a versão FIXA, sem depender do ambiente, e com o build falhando se o Node for outro. Alterados: tools/build.ts, tests/openings-data-4.2a.test.ts, src/core/openings/data/{openings.json,openings.meta.json}, MANIFEST.sha256, docs/etapa-4.2a.md, este relatório e docs/etapa-4.2a-hashes.txt. Nenhum arquivo congelado foi tocado.
+
+1. Procedimento (igual ao da revisão 0)
+   - Evidência "antes" do projeto original (estado entregue na revisão 0) e backup (pre-4.2a-rev1.tgz, fora do projeto).
+   - Cópia NOVA fora do projeto (sem node_modules/, dist/, e2e-shots/); `npm ci --no-audit --no-fund` DENTRO dela (220 pacotes); sem link simbólico.
+   - Ambiente de execução da verificação: Node v22.23.4 e npm 10.9.9 (exatos). Tudo rodou só na cópia.
+   - Dados regenerados na cópia (build.ts), copiados ao projeto e reconferidos por --check na cópia limpa final.
+
+2. Paridade da instalação (cópia × projeto)
+   package-lock.json SHA-256 igual; typescript 7.0.2 · vitest 5.1.0 · vite 8.3.6 · chess.js 1.4.0 · stockfish 19.0.1 · puppeteer-core 25.16.0 · react 19.3.1 · oxlint 1.92.0 (idênticos). Anexo + suplemento na cópia: 287/287 ok. Arquivos novos da 4.2-A na cópia = projeto (cmp).
+
+3. Integridade do projeto original, antes × depois desta revisão
+dist          arquivos 16  dirs 1  links 0  bytes 101536988
+              metadados  antes 367f974ee9aa8c30185cb27e00756d46c1b202ef304dee1e691a2f4369f6a214
+              metadados  depois 367f974ee9aa8c30185cb27e00756d46c1b202ef304dee1e691a2f4369f6a214
+              conteúdo   antes 597d549ac5ef7a7e9ecaafb31aa6aa349aefe0337fdc5a7e754acc66ac3d300f
+              conteúdo   depois 597d549ac5ef7a7e9ecaafb31aa6aa349aefe0337fdc5a7e754acc66ac3d300f
+              resultado: IDÊNTICO
+
+e2e-shots     arquivos 4  dirs 0  links 0  bytes 693185
+              metadados  antes 7f8dbfa13cdb00ce374d50e65b30b41745013c1ef3a5bc87db58e64bd74d165e
+              metadados  depois 7f8dbfa13cdb00ce374d50e65b30b41745013c1ef3a5bc87db58e64bd74d165e
+              conteúdo   antes eab70ad42893e4da9b0d137844e8a9526d91cabf2f29ba98313fb01e674e27f6
+              conteúdo   depois eab70ad42893e4da9b0d137844e8a9526d91cabf2f29ba98313fb01e674e27f6
+              resultado: IDÊNTICO
+
+node_modules  arquivos 8635  dirs 895  links 19  bytes 433149722
+              metadados  antes f655d4c503ea6df0ace3d5a50d9ea36aa5f01eeda850bca88b04241744103ba3
+              metadados  depois f655d4c503ea6df0ace3d5a50d9ea36aa5f01eeda850bca88b04241744103ba3
+              conteúdo   antes d6382596951c18c4d0a7b8f0104f9115e81036a2e9add9cd35b19f56b41936d5
+              conteúdo   depois d6382596951c18c4d0a7b8f0104f9115e81036a2e9add9cd35b19f56b41936d5
+              resultado: IDÊNTICO
+
+   Estes três também são idênticos à evidência anterior à 4.2-A (antes.json da revisão 0): nada em dist/, e2e-shots/ ou node_modules/ mudou desde então.
+   Raiz do projeto (ls -A): idêntica antes e depois.
+   Anexo de congelados: 287 entradas, divergências: 0.
+   Arquivos fora do anexo (novos): 23 (os mesmos 23 arquivos da revisão 0, incluindo docs/etapa-4.2a-hashes.txt; nenhum acréscimo nesta revisão); todos dentro dos caminhos autorizados da 4.2-A. Fora dos caminhos autorizados: 0. Arquivos antigos alterados/removidos: 0.
+
+4. Isolamento dos logs: nenhum log/saída desta revisão contém o caminho absoluto do projeto original.
+
+5. Exceções (E1–E6): nenhuma necessária.
+
+6. Validação cruzada reexecutada nesta revisão: crosscheck.json e AUDIT.md recalculados do zero (3.865 linhas, 6.658 posições, 25 casos de borda; 0 divergências inesperadas; SHA-256 das chaves do chess.js idêntico ao registrado). Os arquivos gerados diferem do entregue em UMA linha: o campo versions.os ("Linux 6.18.44-fc-v880" agora × "…-v726" na revisão 0), porque o kernel do host mudou durante a pausa da sessão. Mantido o relatório original (válido para o ambiente em que foi gerado); nenhum teste depende desse valor além de ser não vazio.
+
+7. Resultados brutos da verificação (cópia isolada, Node v22.23.4)
+----------------------------------------------------------------
+node=v22.23.4 npm=10.9.9
+$ npx tsc -b
+exit=0
+$ npx oxlint --ignore-pattern bench/audit-2026-11
+exit=0
+$ node --experimental-strip-types --no-warnings bench/etapa4-openings/tools/build.ts --check
+ok: 3865 entradas, 468822 bytes, sha256 3a46c92f12df5bc343d0f85c8dcc470b40f01be49f86098efbf3b7c9ef66cf06
+exit=0
+$ node --experimental-strip-types --no-warnings bench/etapa4-openings/tools/manifest.ts --check
+ok: manifesto confere
+exit=0
+$ node --experimental-strip-types --no-warnings bench/etapa4/tools/build.ts --check
+ok: 5 arquivos reproduzidos idênticos
+exit=0
+$ node --experimental-strip-types --no-warnings bench/etapa4/tools/split.ts --check
+ok: divisão reproduzida idêntica
+exit=0
+$ node --experimental-strip-types --no-warnings bench/etapa4/tools/manifest.ts --check
+ok: manifesto confere
+exit=0
+$ npx vitest run
+
+ RUN  v5.1.0 <COPIA>
+
+
+ Test Files  22 passed (22)
+      Tests  292 passed (292)
+   Start at  10:54:50
+   Duration  136.42s (tests 92%, import 6%, transform 1%, environment 1%)
+
+exit=0
+$ npm run build:site
+
+> chess-analyzer@0.0.0 build:site
+> npm run build && node scripts/copy-verifier.mjs dist
+
+
+> chess-analyzer@0.0.0 prebuild
+> node scripts/copy-engine.mjs
+
+[copy-engine] motor copiado para public/
+
+> chess-analyzer@0.0.0 build
+> tsc -b && vite build && node scripts/gen-sw.mjs
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html            0.62 kB │ gzip:   0.36 kB
+dist/index-BafNKfow.css   25.29 kB │ gzip:   6.92 kB
+dist/index-C2DP8KDp.js   356.25 kB │ gzip: 114.89 kB
+
+✓ built in 314ms
+[gen-sw] 13 arquivos no cache offline (versão c81dbc15f0)
+[copy-verifier] stockfish-19-single.js 28130 B, stockfish-19-single.wasm 99169054 B -> <COPIA>/dist/verifier
+exit=0
+$ npm run test:site
+
+> chess-analyzer@0.0.0 test:site
+> node scripts/check-site.mjs dist && node scripts/site-sw-check.mjs
+
+[check-site] <COPIA>/dist: verificador íntegro, fora do cache offline, limites respeitados.
+{"ctrl":true,"engine":"Stockfish 19 WASM","len":99169054,"cacheCount":13,"verifierCached":[]}
+OK SW ativo, 13 arquivos em cache, verificador fora do cache do SW
+exit=0
+FIM

@@ -1,0 +1,192 @@
+{
+  "reference": {
+    "lite": "Stockfish 19 Lite WASM",
+    "full": "Stockfish 19 WASM",
+    "maxDepth": 24,
+    "positions": 289
+  },
+  "liteD24VsFullD24": {
+    "bestMoveAgree": 243,
+    "bestMoveTotal": 294,
+    "meanAbsWinDelta": 1.84,
+    "p95AbsWinDelta": 6.2,
+    "maxAbsWinDelta": 27.9,
+    "positionsWithDeltaOver5": 29,
+    "classDiffers": 56,
+    "movesTotal": 294,
+    "severeFlips": 5
+  },
+  "liteVsFullD24": {
+    "d8": {
+      "bestMoveAgree": 165,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 8.84,
+      "p95AbsWinDelta": 35.3,
+      "maxAbsWinDelta": 99.9,
+      "positionsWithDeltaOver5": 120,
+      "classDiffers": 123,
+      "movesTotal": 294,
+      "severeFlips": 16
+    },
+    "d12": {
+      "bestMoveAgree": 193,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 5.91,
+      "p95AbsWinDelta": 23.9,
+      "maxAbsWinDelta": 69,
+      "positionsWithDeltaOver5": 87,
+      "classDiffers": 108,
+      "movesTotal": 294,
+      "severeFlips": 11
+    },
+    "d16": {
+      "bestMoveAgree": 221,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 4.11,
+      "p95AbsWinDelta": 15.4,
+      "maxAbsWinDelta": 47.7,
+      "positionsWithDeltaOver5": 63,
+      "classDiffers": 82,
+      "movesTotal": 294,
+      "severeFlips": 6
+    },
+    "d20": {
+      "bestMoveAgree": 238,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 3.13,
+      "p95AbsWinDelta": 9.3,
+      "maxAbsWinDelta": 37.1,
+      "positionsWithDeltaOver5": 42,
+      "classDiffers": 69,
+      "movesTotal": 294,
+      "severeFlips": 3
+    },
+    "d22": {
+      "bestMoveAgree": 238,
+      "bestMoveTotal": 294,
+      "meanAbsWinDelta": 2.24,
+      "p95AbsWinDelta": 7.9,
+      "maxAbsWinDelta": 33.1,
+      "positionsWithDeltaOver5": 32,
+      "classDiffers": 68,
+      "movesTotal": 294,
+      "severeFlips": 5
+    }
+  },
+  "evidenceVsFullD24": {
+    "d12": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 173,
+        "provisional": 117,
+        "unknown": 0,
+        "firmAgree": 132,
+        "provisionalAgree": 50,
+        "severeFlips": 11,
+        "severeFlipsNotFirm": 7,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 75,
+        "provisional": 47,
+        "unknown": 0,
+        "firmAgree": 58,
+        "provisionalAgree": 27,
+        "severeFlips": 9,
+        "severeFlipsNotFirm": 5,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 98,
+        "provisional": 70,
+        "unknown": 0,
+        "firmAgree": 74,
+        "provisionalAgree": 23,
+        "severeFlips": 2,
+        "severeFlipsNotFirm": 2,
+        "finalClassConsistent": 168
+      }
+    },
+    "d16": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 199,
+        "provisional": 91,
+        "unknown": 0,
+        "firmAgree": 165,
+        "provisionalAgree": 43,
+        "severeFlips": 6,
+        "severeFlipsNotFirm": 4,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 86,
+        "provisional": 36,
+        "unknown": 0,
+        "firmAgree": 76,
+        "provisionalAgree": 14,
+        "severeFlips": 6,
+        "severeFlipsNotFirm": 4,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 113,
+        "provisional": 55,
+        "unknown": 0,
+        "firmAgree": 89,
+        "provisionalAgree": 29,
+        "severeFlips": 0,
+        "severeFlipsNotFirm": 0,
+        "finalClassConsistent": 168
+      }
+    },
+    "d20": {
+      "all": {
+        "moves": 294,
+        "proven": 4,
+        "firm": 216,
+        "provisional": 74,
+        "unknown": 0,
+        "firmAgree": 182,
+        "provisionalAgree": 39,
+        "severeFlips": 3,
+        "severeFlipsNotFirm": 1,
+        "finalClassConsistent": 290
+      },
+      "train": {
+        "moves": 125,
+        "proven": 3,
+        "firm": 92,
+        "provisional": 30,
+        "unknown": 0,
+        "firmAgree": 81,
+        "provisionalAgree": 14,
+        "severeFlips": 3,
+        "severeFlipsNotFirm": 1,
+        "finalClassConsistent": 122
+      },
+      "validation": {
+        "moves": 169,
+        "proven": 1,
+        "firm": 124,
+        "provisional": 44,
+        "unknown": 0,
+        "firmAgree": 101,
+        "provisionalAgree": 25,
+        "severeFlips": 0,
+        "severeFlipsNotFirm": 0,
+        "finalClassConsistent": 168
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "protocolSha256": "98c9c7e3a88117e87a8e7708b394553004e4001c0d14fec2bfcfdc5bb48512e7",
+  "trainMoves": 125,
+  "standardFlips": 6,
+  "results": [
+    {
+      "policy": "P1",
+      "dv": 18,
+      "movesTotal": 125,
+      "selected": 43,
+      "provisionalMoves": 36,
+      "positionsVerified": 71,
+      "positionsTotal": 118,
+      "nodesVerifier": 33562305,
+      "estSecondsVerifier": 126,
+      "nodesControl": 25443719,
+      "estSecondsControl": 96,
+      "selectedAgree": {
+        "standard": 20,
+        "verified": 28,
+        "control": 21
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 23
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 5,
+        "control": 4,
+        "introducedByVerifier": 2,
+        "fixedByVerifier": 3
+      },
+      "vsLiteD24": {
+        "selected": 43,
+        "verifiedAgree": 23,
+        "controlAgree": 24,
+        "standardAgree": 24
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": false,
+        "g4": true,
+        "all": false
+      },
+      "g2GainPp": 25
+    },
+    {
+      "policy": "P2",
+      "dv": 18,
+      "movesTotal": 125,
+      "selected": 50,
+      "provisionalMoves": 36,
+      "positionsVerified": 80,
+      "positionsTotal": 118,
+      "nodesVerifier": 38450865,
+      "estSecondsVerifier": 145,
+      "nodesControl": 29556248,
+      "estSecondsControl": 111,
+      "selectedAgree": {
+        "standard": 23,
+        "verified": 32,
+        "control": 24
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 23
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 4,
+        "control": 4,
+        "introducedByVerifier": 2,
+        "fixedByVerifier": 4
+      },
+      "vsLiteD24": {
+        "selected": 50,
+        "verifiedAgree": 28,
+        "controlAgree": 26,
+        "standardAgree": 26
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": false,
+        "g4": true,
+        "all": false
+      },
+      "g2GainPp": 25
+    },
+    {
+      "policy": "P1",
+      "dv": 20,
+      "movesTotal": 125,
+      "selected": 43,
+      "provisionalMoves": 36,
+      "positionsVerified": 71,
+      "positionsTotal": 118,
+      "nodesVerifier": 72940967,
+      "estSecondsVerifier": 269,
+      "nodesControl": 56772166,
+      "estSecondsControl": 210,
+      "selectedAgree": {
+        "standard": 20,
+        "verified": 32,
+        "control": 21
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 27
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 4,
+        "control": 5,
+        "introducedByVerifier": 1,
+        "fixedByVerifier": 3
+      },
+      "vsLiteD24": {
+        "selected": 43,
+        "verifiedAgree": 25,
+        "controlAgree": 26,
+        "standardAgree": 24
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": false,
+        "g4": true,
+        "all": false
+      },
+      "g2GainPp": 36.1
+    },
+    {
+      "policy": "P2",
+      "dv": 20,
+      "movesTotal": 125,
+      "selected": 50,
+      "provisionalMoves": 36,
+      "positionsVerified": 80,
+      "positionsTotal": 118,
+      "nodesVerifier": 82908314,
+      "estSecondsVerifier": 307,
+      "nodesControl": 64357145,
+      "estSecondsControl": 239,
+      "selectedAgree": {
+        "standard": 23,
+        "verified": 37,
+        "control": 25
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 27
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 2,
+        "control": 4,
+        "introducedByVerifier": 1,
+        "fixedByVerifier": 5
+      },
+      "vsLiteD24": {
+        "selected": 50,
+        "verifiedAgree": 31,
+        "controlAgree": 32,
+        "standardAgree": 26
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true,
+        "all": true
+      },
+      "g2GainPp": 36.1
+    },
+    {
+      "policy": "P1",
+      "dv": 22,
+      "movesTotal": 125,
+      "selected": 43,
+      "provisionalMoves": 36,
+      "positionsVerified": 71,
+      "positionsTotal": 118,
+      "nodesVerifier": 150554867,
+      "estSecondsVerifier": 546,
+      "nodesControl": 116306370,
+      "estSecondsControl": 425,
+      "selectedAgree": {
+        "standard": 20,
+        "verified": 33,
+        "control": 26
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 26
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 3,
+        "control": 4,
+        "introducedByVerifier": 0,
+        "fixedByVerifier": 3
+      },
+      "vsLiteD24": {
+        "selected": 43,
+        "verifiedAgree": 23,
+        "controlAgree": 31,
+        "standardAgree": 24
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true,
+        "all": true
+      },
+      "g2GainPp": 33.3
+    },
+    {
+      "policy": "P2",
+      "dv": 22,
+      "movesTotal": 125,
+      "selected": 50,
+      "provisionalMoves": 36,
+      "positionsVerified": 80,
+      "positionsTotal": 118,
+      "nodesVerifier": 169689747,
+      "estSecondsVerifier": 618,
+      "nodesControl": 130097475,
+      "estSecondsControl": 477,
+      "selectedAgree": {
+        "standard": 23,
+        "verified": 40,
+        "control": 30
+      },
+      "provisionalAgree": {
+        "standard": 14,
+        "verified": 26
+      },
+      "finalFlips": {
+        "standard": 6,
+        "verified": 1,
+        "control": 3,
+        "introducedByVerifier": 0,
+        "fixedByVerifier": 5
+      },
+      "vsLiteD24": {
+        "selected": 50,
+        "verifiedAgree": 28,
+        "controlAgree": 37,
+        "standardAgree": 26
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true,
+        "all": true
+      },
+      "g2GainPp": 33.3
+    }
+  ],
+  "decision": {
+    "dv": 22,
+    "policy": "P2"
+  },
+  "p2Note": "P2 vs P1 em d22: trocas finais 1 vs 3 (a menos: 2); G5 ok; nós +12.7%"
+}

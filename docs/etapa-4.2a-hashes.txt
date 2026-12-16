@@ -1,0 +1,26 @@
+# Etapa 4.2-A (revisão 1) — hashes (SHA-256). Formato sha256sum.
+# [acrescentados] arquivos novos desta entrega (exceto este arquivo); inclui os alterados na revisão 1 (todos novos da 4.2-A)
+1fa07481f586156ee4ffdf9935e521d676052d793f3a49dfd902c2d44594f305  bench/etapa4-openings/MANIFEST.sha256
+f7f59987e747bbe377c9d108560609aa5800c91f3bb2f92ed15a77c338f9665f  bench/etapa4-openings/SOURCES.md
+6f2b2f120fb1a21b0efa1a4be11e880d8ce8bec5b8792c147f70bb0ecce94f49  bench/etapa4-openings/audit/AUDIT.md
+fd48ec5755c083bd1fa45d633d1658db161803f4521c0557724f3c1f98e1d3fe  bench/etapa4-openings/audit/crosscheck.json
+a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499  bench/etapa4-openings/sources/lichess-chess-openings/COPYING.txt
+bf7f1a1dc5de97559d34371a46f9d4f83fdcba461feb33d7703479f1740d1a38  bench/etapa4-openings/sources/lichess-chess-openings/README.md
+3282e4c9155289a29224f9a85fba0decb46efa35c2fa5e39662d2ac48fb0f793  bench/etapa4-openings/sources/lichess-chess-openings/a.tsv
+2744a3890879bd9dce79093147fe5b6c3a9d9d42a3388af698e67b6829be1c48  bench/etapa4-openings/sources/lichess-chess-openings/b.tsv
+447bbd4b15d68067b150faf12bf66aa14b18582cf80d736aaa7c0081131806ef  bench/etapa4-openings/sources/lichess-chess-openings/c.tsv
+1cf4057a8aece94f27bb3f278ad410ee2844831a642364eeceaafa091dbcceda  bench/etapa4-openings/sources/lichess-chess-openings/d.tsv
+48c6f6645b031a5937c8386839debab0e2e48837251687ba1afb6369677f8546  bench/etapa4-openings/sources/lichess-chess-openings/e.tsv
+1b6091bffeb008937a36ce4f465335a2c19ab9cc537c4084d574b18a751e1968  bench/etapa4-openings/tools/build.ts
+32f60c504c888c1fc3ac1e12baf93959208e6de6febd3e592b2d4ee9a00dd32c  bench/etapa4-openings/tools/crosscheck.py
+7561cea943c9e622a1e0c159b7e1084fcaf269cc07cc1976c0736591ae5e9619  bench/etapa4-openings/tools/edge-cases.json
+cdceb0f44810277b601a307d3ca7304017a8e9d485a8a3a79f2952f9c6c51ef8  bench/etapa4-openings/tools/keys-js.ts
+374fe69d17dca5d1ffef7e4ce355e15a256adbc444891dd2530e001048efd755  bench/etapa4-openings/tools/manifest.ts
+2caecd28e19cddfc13dd9a6639a5386ae8da7285f854dd7d6643e7910de8d10d  bench/etapa4-openings/tools/requirements.txt
+f5c3b3b9f1ea433e413f5fed816f15f4de07bf8da56b7ad7f4e290d2666fbdbf  docs/etapa-4.2a-integridade.txt
+7f9348d0ea251ae46f17b6500ecc244644743c28cb5bc3cd7a2822174f7b6f24  docs/etapa-4.2a.md
+3a46c92f12df5bc343d0f85c8dcc470b40f01be49f86098efbf3b7c9ef66cf06  src/core/openings/data/openings.json
+8c11173f78c697bc83d7a0293418deebea63b2e5484ca40ce8dfc8eaab6ecaec  src/core/openings/data/openings.meta.json
+4923128b371527efa85f2dfb533e1a86e1bf98e96c101f8522c393ce87646bd9  tests/openings-data-4.2a.test.ts
+# [alterados (autorizados)] nenhum arquivo existente do projeto; na revisão 1 foram corrigidos apenas arquivos novos da 4.2-A
+# [inalterados] os 287 arquivos existentes (anexo 99809686c55d0039c6113a07482355b83129e05a74129d1691a071dccbc6d11f + suplemento): 287/287 com o mesmo SHA-256 (ver docs/etapa-4.2a-integridade.txt)

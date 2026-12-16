@@ -1,0 +1,27 @@
+# Constrói o site completo (com o verificador) e confere tudo, SEM publicar nada.
+# É o teste do fluxo de publicação: roda a cada push e manualmente. Não altera o site no ar.
+name: Conferir site (sem publicar)
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:site
+      - run: node scripts/check-site.mjs dist
+      - run: du -sh dist dist/verifier && ls -l dist/verifier
+      # O site pesa ~97 MiB: só guarda o artefato quando pedido manualmente (não a cada push).
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-com-verificador
+          path: dist
+          retention-days: 3

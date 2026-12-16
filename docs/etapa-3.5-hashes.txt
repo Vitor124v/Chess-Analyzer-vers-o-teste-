@@ -1,0 +1,26 @@
+Comparação com o ZIP da Etapa 3.4 (chess-analyzer-fonte-etapa3.4.zip), por SHA-256
+Partes congeladas: bench/, src/core/, .github/, public/sw.js, android/, capacitor.config.ts, vite.config.ts, docs das etapas 0–3.4
+  161 arquivos congelados na 3.4; alterados/removidos: 0; acrescentados dentro das pastas congeladas: 0
+
+Lista exata de arquivos fora das partes congeladas (3.4 -> 3.5 revisão final):
+  ACRESCENTADO ./docs/etapa-3.5-medicao.txt
+  ACRESCENTADO ./docs/etapa-3.5-medicoes/byrne_fischer.json
+  ACRESCENTADO ./docs/etapa-3.5-medicoes/evergreen.json
+  ACRESCENTADO ./docs/etapa-3.5-medicoes/imortal.json
+  ACRESCENTADO ./docs/etapa-3.5-medicoes/kasparov_topalov.json
+  ACRESCENTADO ./docs/etapa-3.5-medicoes/opera.json
+  ACRESCENTADO ./docs/etapa-3.5-plano.md
+  ACRESCENTADO ./docs/etapa-3.5.md
+  MODIFICADO   ./package.json
+  ACRESCENTADO ./scripts/compare-consistency.ts
+  ACRESCENTADO ./scripts/measure-consistency.mjs
+  ACRESCENTADO ./scripts/verifier-harness/measure.html
+  ACRESCENTADO ./scripts/verifier-review-browser.mjs
+  MODIFICADO   ./src/App.tsx
+  MODIFICADO   ./src/index.css
+  MODIFICADO   ./src/ui/MoveList.tsx
+  MODIFICADO   ./src/ui/Review.tsx
+  ACRESCENTADO ./src/ui/VerifyControls.tsx
+  ACRESCENTADO ./src/ui/gameVerifyController.ts
+  MODIFICADO   ./src/ui/verifierEnv.ts
+  ACRESCENTADO ./tests/verifier-review.test.ts

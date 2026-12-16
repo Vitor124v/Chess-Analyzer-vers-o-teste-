@@ -1,0 +1,5 @@
+export { LABELS_SCHEMA_VERSION, LABEL_ORIGINS, LABEL_ID_PATTERN } from './types.ts'
+export type { GameLabels, LabelDetector, LabelOrigin, MoveLabel } from './types.ts'
+export { DEFAULT_DETECTORS, LabelRegistryError, createRegistry } from './registry.ts'
+export { LabelOutputError, computeLabels, labelsMatch } from './computeLabels.ts'
+export { canonicalEncode, fullAnalysisIdentity } from './identity.ts'

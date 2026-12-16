@@ -1,0 +1,145 @@
+Node v22.23.4 — execução de 2026-11-19 (revisão corretiva final)
+
+== npx tsc -b ==
+sem saída; exit 0
+== npx oxlint --ignore-pattern bench/audit-2026-11 ==
+sem avisos; exit 0
+== npx vitest run ==
+ Test Files  19 passed (19)
+      Tests  222 passed (222)
+
+== npm run build:site / test:site ==
+
+✓ built in 734ms
+[gen-sw] 13 arquivos no cache offline (versão c81dbc15f0)
+[copy-verifier] stockfish-19-single.js 28130 B, stockfish-19-single.wasm 99169054 B -> /home/claude/chess-analyzer/dist/verifier
+> node scripts/check-site.mjs dist && node scripts/site-sw-check.mjs
+
+[check-site] /home/claude/chess-analyzer/dist: verificador íntegro, fora do cache offline, limites respeitados.
+{"ctrl":true,"engine":"Stockfish 19 WASM","len":99169054,"cacheCount":13,"verifierCached":[]}
+OK SW ativo, 13 arquivos em cache, verificador fora do cache do SW
+
+== node scripts/e2e.mjs ==
+OK   33 lances na lista
+OK   32 peças no tabuleiro inicial
+OK   precisões exibidas
+OK   Qb8+ marcado como brilhante
+OK   fim: xeque-mate (#) na barra de avaliação
+OK   cartão do último lance mostra Rd8#
+OK   xeque-mate rotulado como Provado (regras do jogo)
+OK   resumo mostra a legenda e a contagem de classes provisórias
+OK   peças mudaram ao navegar
+OK   lance calculado mostra selo e confiança
+OK   histórico tem 1 partida após recarregar
+OK   partida salva reabre com análise
+OK   tabuleiro com largura útil no celular (328px)
+OK   sem rolagem horizontal no celular (390px)
+OK   service worker ativo e manifest válido
+OK   OFFLINE: abre o app e analisa a partida sem internet
+OK   sem erros/avisos no console 
+Tudo certo.
+
+== npm run test:verifier-ui ==
+OK   celular 360 px, não instalado: sem rolagem horizontal, botões ≥ 44 px ({"scrollW":360,"innerW":360,"small":[],"over":[]})
+OK   durante o download: "Baixando e conferindo", 42 de 95 MiB (44%)
+OK   celular, durante o download: sem rolagem horizontal
+OK   cancelar no meio: "Cancelado. Nada foi instalado", nenhum cache restante
+OK   instalado em 1.8 s; só aparece "pronto" com o cache confirmado
+OK   celular, instalado: sem rolagem horizontal, botões ≥ 44 px ({"scrollW":360,"innerW":360,"small":[],"over":[]})
+OK   verificação de integridade: resultado "Íntegro"
+OK   após recarregar a página: continua "Instalado e pronto" (estado lido do armazenamento)
+OK   remover pede confirmação e nada foi apagado ainda
+OK   "Manter" preserva a instalação
+OK   confirmando: removido, nenhum cache do verificador restante
+OK   desktop 1280 px: sem rolagem horizontal
+OK   aba "Analisar" continua presente e funcional (a análise ponta a ponta é coberta por scripts/e2e.mjs)
+OK   sem erros/avisos no console 
+Tudo ok
+
+== npm run test:verifier-browser ==
+OK   começa não instalado
+OK   instalado (94.6 MiB em 1.6 s)
+OK   progresso chegou a 100% do manifesto
+OK   motor carregado por blob: identifica-se como Stockfish 19 WASM
+OK   6/6 posições idênticas à referência do completo (valor, nós, variante) no Chrome, d12
+OK   rede realmente desligada (fetch falha)
+OK   OFFLINE: carrega do armazenamento e reproduz a referência
+OK   reinstalar a mesma versão e cancelar aos 20 MiB: a instalação anterior continua funcionando (mesmo cache, motor carrega)
+OK   duas abas instalando ao mesmo tempo: a segunda recebeu "busy", a primeira concluiu (installed); um único cache
+OK   cancelar ao chegar em "finalize" (atualização): cancelado, a instalação anterior continua e não sobra cache
+OK   verifyIntegrity × remove/atualização no Chrome: ambas recusadas ("busy", "busy"); um único cache, íntegro
+OK   duas abas (Web Locks reais): com a aba A lendo, a aba B recebeu remove "busy", atualização "busy" e leitura "ok"; A concluiu (ok); um único cache
+OK   com a leitura da aba A encerrada, a aba B volta a poder ler/escrever (lock liberado)
+OK   remover DEPOIS de iniciar o motor: remoção conclui, nenhum cache recriado e o motor já iniciado ainda reproduz a referência
+OK   adulterado (mesmo tamanho): checagem barata não vê (installed); SHA-256 recusa (corrupt); instalação apagada
+OK   cancelar aos 20 MiB: cancelado, nada guardado
+OK   reinstalar e remover: status "não instalado" e nenhum cache restante
+OK   todas as requisições são do mesmo domínio (http://localhost:4181)
+OK   sem falhas inesperadas de rede, erros ou avisos
+Tudo certo.
+
+== npm run test:verifier-review (Chrome real, saída integral) ==
+OK   verificador instalado pela interface (cache confirmado)
+OK   análise padrão (Lite) concluída: 33 lances
+OK   frase fixa de limite presente antes de verificar
+      Serão verificados 13 lances (24 posições; política P2, profundidade 22).
+OK   B4 360 px, página inteira, revisão padrão, antes de verificar: viewport 360, documento 360, rolagem horizontal 0, fora da tela [], botões pequenos []
+OK   adulterado: recusado com aviso ("A instalação não passou na conferência de integridade.Detalhes técnicosstockfish-19-single…")
+OK   adulterado: instalação apagada e análise padrão idêntica no histórico
+OK   B4 360 px, página inteira, erro de arquivo adulterado: viewport 360, documento 360, rolagem horizontal 0, fora da tela [], botões pequenos []
+OK   B4 360 px, página inteira, aba Verificador: viewport 360, documento 360, rolagem horizontal 0, fora da tela [], botões pequenos []
+OK   OFFLINE: verificação completa em 105 s (motor completo real, Chrome headless Linux x86 — não é celular)
+      Verificação com Stockfish completoVerificado significa reanalisado com um motor mais forte e mais fundo; não significa certo. A análise padrão continua guardada e a um toque.Verificação completa: 13 de 13 lances escolhidos foram verificados (Stockfish completo, profundidade 22, política P2). 9 divergem da classe padrão; 0 deixaram de ser erro e 1 passou a ser erro.PadrãoVerificadaPrecisão média, padrão: 99.0 / 88.9 (brancas / pretas). Com 13 de 33 lances verificados (uma mistura, não substitui o número padrão): 98.8 / 87.3.Custo desta verificação: 24 posições, 28.7 M nós, 103.2 s neste aparelh
+OK   resumo misto rotulado e mensagem de conclusão
+OK   requisições só ao mesmo domínio: http://localhost:4183
+OK   histórico: moves/positions padrão idênticos e verificação guardada como "complete"
+OK   B4 360 px, página inteira, verificação completa: viewport 360, documento 360, rolagem horizontal 0, fora da tela [], botões pequenos []
+OK   visão Verificada: 13 selos ✓ na lista
+OK   cartão do lance verificado mostra o selo com a profundidade
+      ★Nf3 — Melhor lanceAvaliação: +0.28✓ Verificado (Stockfish completo, profundidade 22)O lance preferido do Stockfish nesta posição.Calculadoclasse estável Calculado pelo Stockfish na profundidade 22. A classe foi a mesma nas últimas 4 profundidades da busca: isso indica estabilidade, não certeza.
+OK   B4 360 px, página inteira, visão Verificada com cartão do lance: viewport 360, documento 360, rolagem horizontal 0, fora da tela [], botões pequenos []
+OK   volta à visão Padrão com um toque (sem selos)
+OK   após recarregar: a verificação completa continua na partida salva
+OK   sem erros/avisos no console 
+Tudo ok
+
+== node --experimental-strip-types scripts/compare-consistency.ts docs/etapa-3.5-medicoes (saída integral) ==
+OK   arquivos: exatamente as 5 partidas esperadas (byrne_fischer, evergreen, imortal, kasparov_topalov, opera)
+OK   byrne_fischer: o arquivo declara a partida "byrne_fischer"
+OK   byrne_fischer: status complete
+OK   C1 byrne_fischer: 50/50 posições idênticas à iteração 22 de d24-full
+OK   C2 byrne_fischer (snapshot individual): selecionados 32/32, posições 50/50, nós 47502067/47502067
+     C3 byrne_fischer: análise padrão 21.9 s; verificação 189.5 s (3.79 s/posição); RSS base 990 → pico 1430 MiB (todo o Chrome)
+OK   evergreen: o arquivo declara a partida "evergreen"
+OK   evergreen: status complete
+OK   C1 evergreen: 29/29 posições idênticas à iteração 22 de d24-full
+     C2 evergreen: sem snapshot individual (só entra no total das cinco): selecionados 18, posições 29, nós 74396019
+     C3 evergreen: análise padrão 24.7 s; verificação 303.2 s (10.46 s/posição); RSS base 987 → pico 1427 MiB (todo o Chrome)
+OK   imortal: o arquivo declara a partida "imortal"
+OK   imortal: status complete
+OK   FEN repetida entre evergreen e imortal idêntica (nós/valor/1º lance): rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2 — 805095 nós
+OK   C1 imortal: 30/30 posições idênticas à iteração 22 de d24-full
+     C2 imortal: sem snapshot individual (só entra no total das cinco): selecionados 19, posições 30, nós 68870717
+     C3 imortal: análise padrão 26.8 s; verificação 280.2 s (9.34 s/posição); RSS base 1072 → pico 1426 MiB (todo o Chrome)
+OK   kasparov_topalov: o arquivo declara a partida "kasparov_topalov"
+OK   kasparov_topalov: status complete
+OK   C1 kasparov_topalov: 45/45 posições idênticas à iteração 22 de d24-full
+OK   C2 kasparov_topalov (snapshot individual): selecionados 25/25, posições 45/45, nós 64624956/64624956
+     C3 kasparov_topalov: análise padrão 38.0 s; verificação 228.2 s (5.07 s/posição); RSS base 997 → pico 1434 MiB (todo o Chrome)
+OK   opera: o arquivo declara a partida "opera"
+OK   opera: status complete
+OK   FEN repetida entre evergreen e imortal e opera idêntica (nós/valor/1º lance): rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2 — 805095 nós
+OK   FEN repetida entre evergreen e opera idêntica (nós/valor/1º lance): rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2 — 653841 nós
+OK   C1 opera: 24/24 posições idênticas à iteração 22 de d24-full
+     C2 opera: sem snapshot individual (só entra no total das cinco): selecionados 13, posições 24, nós 28687042
+     C3 opera: análise padrão 13.4 s; verificação 116.9 s (4.87 s/posição); RSS base 912 → pico 1461 MiB (todo o Chrome)
+     soma bruta por partida: 178 posições, 284080801 nós; repetidas entre partidas: 2 FEN(s) (3 repetições)
+OK   C2 cinco partidas, lances selecionados: 107/107
+OK   C2 cinco partidas, posições ÚNICAS (FEN): 175/175
+OK   C2 cinco partidas, nós das posições únicas (cada uma uma vez): 281816770/281816770
+
+C1 e C2 atendidos
+comparador exit 0
+
+== controles negativos do comparador ==
+arquivo ausente (opera) -> FALHA, exit 1; arquivo extra -> FALHA, exit 1; nós alterados em FEN repetida (imortal) -> FALHA, exit 1

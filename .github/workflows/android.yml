@@ -1,0 +1,32 @@
+# Compila o APK de depuração a cada push. Baixe o arquivo em Actions > Artifacts.
+name: Android APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+      - run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chess-analyzer-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      # Publica o APK numa "Release": dá para baixar direto do celular, sem zip.
+      - run: |
+          gh release create "build-${{ github.run_number }}" android/app/build/outputs/apk/debug/app-debug.apk \
+            --title "APK de teste #${{ github.run_number }}" --notes "Versão de depuração, não assinada."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

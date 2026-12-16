@@ -1,0 +1,31 @@
+Comparação por SHA-256 entre o ZIP da Etapa 3.5 (chess-analyzer-fonte-etapa3.5-rev.zip) e a Etapa 4.0 revisão 1 (este arquivo não se inclui)
+Arquivos da 3.5: 255. Alterados ou removidos na 4.0-rev1: 0
+
+Arquivos acrescentados: 27
+  ACRESCENTADO ./bench/etapa4/MANIFEST.sha256
+  ACRESCENTADO ./bench/etapa4/PROTOCOL.md
+  ACRESCENTADO ./bench/etapa4/README.md
+  ACRESCENTADO ./bench/etapa4/SOURCES.md
+  ACRESCENTADO ./bench/etapa4/audit/AUDIT.md
+  ACRESCENTADO ./bench/etapa4/audit/audit.json
+  ACRESCENTADO ./bench/etapa4/audit/power.json
+  ACRESCENTADO ./bench/etapa4/data/holdout.pgn
+  ACRESCENTADO ./bench/etapa4/data/train.pgn
+  ACRESCENTADO ./bench/etapa4/pool/excluded.json
+  ACRESCENTADO ./bench/etapa4/pool/pgn/fischer60.pgn
+  ACRESCENTADO ./bench/etapa4/pool/pgn/tal.pgn
+  ACRESCENTADO ./bench/etapa4/pool/pool.json
+  ACRESCENTADO ./bench/etapa4/sources/brianerdelyi-ChessPGN/LICENSE
+  ACRESCENTADO ./bench/etapa4/sources/brianerdelyi-ChessPGN/Life and Games of Mikhail Tal.pgn
+  ACRESCENTADO ./bench/etapa4/sources/brianerdelyi-ChessPGN/My Memorable 60.pgn
+  ACRESCENTADO ./bench/etapa4/sources/brianerdelyi-ChessPGN/README.md
+  ACRESCENTADO ./bench/etapa4/split/split.json
+  ACRESCENTADO ./bench/etapa4/tools/build.ts
+  ACRESCENTADO ./bench/etapa4/tools/dataset.ts
+  ACRESCENTADO ./bench/etapa4/tools/manifest.ts
+  ACRESCENTADO ./bench/etapa4/tools/pool.ts
+  ACRESCENTADO ./bench/etapa4/tools/power.ts
+  ACRESCENTADO ./bench/etapa4/tools/report.ts
+  ACRESCENTADO ./bench/etapa4/tools/split.ts
+  ACRESCENTADO ./docs/etapa-4-plano.md
+  ACRESCENTADO ./tests/etapa4-data.test.ts

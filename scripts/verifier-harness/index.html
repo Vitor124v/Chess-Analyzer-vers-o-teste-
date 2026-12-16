@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Harness do verificador (só para testes)</title></head>
+<body>
+<script type="module">
+  // Página de TESTE: expõe o instalador real (src/core/verifier) ao Chrome automatizado. Não faz parte do app.
+  import { VerifierInstaller, loadVerifierEngine } from '/src/core/verifier/index.ts'
+  const installer = new VerifierInstaller({
+    fetch: (...a) => fetch(...a), caches, storage: navigator.storage, baseUrl: location.origin + '/', locks: navigator.locks,
+  })
+  window.h = { installer, loadVerifierEngine }
+  window.ready = true
+</script>
+</body></html>

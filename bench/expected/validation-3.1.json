@@ -1,0 +1,182 @@
+{
+  "config": {
+    "dv": 22,
+    "policy": "P2"
+  },
+  "decisionSha256": "772e24ae331b939c43c2f92701b0806887fa690abaef99efa8c90bdf0321a64f",
+  "protocolSha256": "98c9c7e3a88117e87a8e7708b394553004e4001c0d14fec2bfcfdc5bb48512e7",
+  "validation": {
+    "policy": "P2",
+    "dv": 22,
+    "movesTotal": 169,
+    "selected": 57,
+    "provisionalMoves": 55,
+    "positionsVerified": 95,
+    "positionsTotal": 169,
+    "nodesVerifier": 112127023,
+    "estSecondsVerifier": 401,
+    "nodesControl": 90541613,
+    "estSecondsControl": 324,
+    "selectedAgree": {
+      "standard": 29,
+      "verified": 50,
+      "control": 34
+    },
+    "provisionalAgree": {
+      "standard": 29,
+      "verified": 49
+    },
+    "finalFlips": {
+      "standard": 0,
+      "verified": 0,
+      "control": 1,
+      "introducedByVerifier": 0,
+      "fixedByVerifier": 0
+    },
+    "vsLiteD24": {
+      "selected": 57,
+      "verifiedAgree": 37,
+      "controlAgree": 41,
+      "standardAgree": 30
+    },
+    "g5": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": true,
+      "all": true
+    },
+    "g2GainPp": 36.4
+  },
+  "validationPerGame": {
+    "byrne_fischer": {
+      "policy": "P2",
+      "dv": 22,
+      "movesTotal": 82,
+      "selected": 32,
+      "provisionalMoves": 31,
+      "positionsVerified": 50,
+      "positionsTotal": 82,
+      "nodesVerifier": 47502067,
+      "estSecondsVerifier": 186,
+      "nodesControl": 37780751,
+      "estSecondsControl": 148,
+      "selectedAgree": {
+        "standard": 17,
+        "verified": 27,
+        "control": 19
+      },
+      "provisionalAgree": {
+        "standard": 17,
+        "verified": 27
+      },
+      "finalFlips": {
+        "standard": 0,
+        "verified": 0,
+        "control": 0,
+        "introducedByVerifier": 0,
+        "fixedByVerifier": 0
+      },
+      "vsLiteD24": {
+        "selected": 32,
+        "verifiedAgree": 22,
+        "controlAgree": 26,
+        "standardAgree": 21
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true,
+        "all": true
+      },
+      "g2GainPp": 32.3
+    },
+    "kasparov_topalov": {
+      "policy": "P2",
+      "dv": 22,
+      "movesTotal": 87,
+      "selected": 25,
+      "provisionalMoves": 24,
+      "positionsVerified": 45,
+      "positionsTotal": 88,
+      "nodesVerifier": 64624956,
+      "estSecondsVerifier": 214,
+      "nodesControl": 52760862,
+      "estSecondsControl": 176,
+      "selectedAgree": {
+        "standard": 12,
+        "verified": 23,
+        "control": 15
+      },
+      "provisionalAgree": {
+        "standard": 12,
+        "verified": 22
+      },
+      "finalFlips": {
+        "standard": 0,
+        "verified": 0,
+        "control": 1,
+        "introducedByVerifier": 0,
+        "fixedByVerifier": 0
+      },
+      "vsLiteD24": {
+        "selected": 25,
+        "verifiedAgree": 15,
+        "controlAgree": 15,
+        "standardAgree": 9
+      },
+      "g5": {
+        "g1": true,
+        "g2": true,
+        "g3": true,
+        "g4": true,
+        "all": true
+      },
+      "g2GainPp": 41.7
+    }
+  },
+  "allFiveGames": {
+    "policy": "P2",
+    "dv": 22,
+    "movesTotal": 294,
+    "selected": 107,
+    "provisionalMoves": 91,
+    "positionsVerified": 175,
+    "positionsTotal": 285,
+    "nodesVerifier": 281816770,
+    "estSecondsVerifier": 1019,
+    "nodesControl": 220639088,
+    "estSecondsControl": 801,
+    "selectedAgree": {
+      "standard": 52,
+      "verified": 90,
+      "control": 64
+    },
+    "provisionalAgree": {
+      "standard": 43,
+      "verified": 75
+    },
+    "finalFlips": {
+      "standard": 6,
+      "verified": 1,
+      "control": 4,
+      "introducedByVerifier": 0,
+      "fixedByVerifier": 5
+    },
+    "vsLiteD24": {
+      "selected": 107,
+      "verifiedAgree": 65,
+      "controlAgree": 78,
+      "standardAgree": 56
+    },
+    "g5": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": true,
+      "all": true
+    },
+    "g2GainPp": 35.2
+  }
+}

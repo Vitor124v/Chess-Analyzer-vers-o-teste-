@@ -1,0 +1,157 @@
+{
+ "version": "etapa4-audit-v1",
+ "criteria": {
+  "version": "etapa4-criteria-v1",
+  "minPlies": 20,
+  "maxPlies": 240,
+  "results": [
+   "1-0",
+   "0-1",
+   "1/2-1/2"
+  ]
+ },
+ "sources": {
+  "brianerdelyi-ChessPGN": {
+   "license": "CC0-1.0",
+   "files": [
+    "My Memorable 60.pgn",
+    "Life and Games of Mikhail Tal.pgn"
+   ]
+  }
+ },
+ "sourceSha256": {
+  "brianerdelyi-ChessPGN/My Memorable 60.pgn": "f5d45ea97810ff2f410ba012d5edb332e862f4253f644148536724e24cad04f8",
+  "brianerdelyi-ChessPGN/Life and Games of Mikhail Tal.pgn": "0391208807f9765289cb94fec43da5e3883c2963c123bc32e69e22fd04f7c52b"
+ },
+ "totals": {
+  "gamesInSources": 161,
+  "included": 159,
+  "excluded": 2,
+  "excludedByReason": {
+   "repetida-no-conjunto": 2
+  },
+  "pliesTotal": 12895,
+  "positionsTotalWithStart": 13054,
+  "positionsUnique4Fields": 11352,
+  "positionsSharedWithLegacy5": 24
+ },
+ "plies": {
+  "n": 159,
+  "min": 33,
+  "p25": 61,
+  "median": 79,
+  "p75": 96,
+  "max": 161,
+  "mean": 81.1
+ },
+ "bySource": {
+  "tal": 99,
+  "fischer60": 60
+ },
+ "byDecade": {
+  "1960s": 91,
+  "1950s": 65,
+  "1940s": 3
+ },
+ "byYear": {
+  "1949": 3,
+  "1951": 1,
+  "1952": 1,
+  "1953": 3,
+  "1954": 4,
+  "1955": 3,
+  "1956": 4,
+  "1957": 11,
+  "1958": 9,
+  "1959": 29,
+  "1960": 16,
+  "1961": 22,
+  "1962": 17,
+  "1963": 12,
+  "1964": 12,
+  "1965": 4,
+  "1966": 4,
+  "1967": 4
+ },
+ "results": {
+  "1-0": 94,
+  "0-1": 46,
+  "1/2-1/2": 19
+ },
+ "boardEnd": {
+  "none": 157,
+  "checkmate": 2
+ },
+ "ecoFamily": {
+  "B": 58,
+  "C": 41,
+  "E": 29,
+  "A": 22,
+  "D": 9
+ },
+ "firstMove": {
+  "e4": 99,
+  "d4": 42,
+  "c4": 14,
+  "Nf3": 4
+ },
+ "featuredColor": {
+  "tal:white": 62,
+  "fischer60:white": 37,
+  "tal:black": 37,
+  "fischer60:black": 23
+ },
+ "distinctOpponents": 99,
+ "eloAvailable": {
+  "sem Elo": 159
+ },
+ "missingHeaders": {
+  "completo": 157,
+  "Event": 1,
+  "Event,Site": 1
+ },
+ "plyCountTag": {
+  "present": 99,
+  "mismatches": []
+ },
+ "malformedHeaderGames": [
+  {
+   "id": "tal-076",
+   "indexInFile": 76,
+   "malformedLines": [
+    "vent \"Curacao Candidates\"]"
+   ],
+   "white": "Mikhail Tal",
+   "black": "Robert James Fischer",
+   "date": "1962.05.06",
+   "status": "incluida"
+  }
+ ],
+ "legacy5": [
+  {
+   "file": "byrne_fischer.pgn",
+   "plies": 82,
+   "movesSha256": "340d3897014345a216d7eeffa236bb339ff59accf08439178f9f10ba574bec84"
+  },
+  {
+   "file": "evergreen.pgn",
+   "plies": 47,
+   "movesSha256": "b72cc3a8f3413d3b86ffc3f3c5fd7c2d0b25dbcc283b5d002a28ea58b65c2ddd"
+  },
+  {
+   "file": "imortal.pgn",
+   "plies": 45,
+   "movesSha256": "7a1f0838d8a7df66a29985c5b66db4988c3bf21c15a9e7f28b38afa10af38871"
+  },
+  {
+   "file": "kasparov_topalov.pgn",
+   "plies": 87,
+   "movesSha256": "2b863a964cf74ab7fc42886b29c3cee746a9d70c30199c3139c44b224851d114"
+  },
+  {
+   "file": "opera.pgn",
+   "plies": 33,
+   "movesSha256": "f4d7ff5795e28329aa93c2dd56d9eeda1d041d531ee6da057338c6f559911b05"
+  }
+ ]
+}

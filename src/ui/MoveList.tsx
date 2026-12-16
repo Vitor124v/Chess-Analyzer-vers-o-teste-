@@ -1,0 +1,57 @@
+import { useEffect, useRef } from 'react'
+import type { MoveAnalysis, MoveEvidence } from '../core/analysis/index.ts'
+import { CLASS_LABEL, CLASS_SYMBOL } from './labels.ts'
+
+interface Props {
+  moves: MoveAnalysis[]
+  /** Evidência de cada lance (mesma ordem de `moves`). */
+  evidences: MoveEvidence[]
+  /** Lance atual (0 = nenhum, n = depois do lance n). */
+  current: number
+  onSelect: (ply: number) => void
+  /** Lances (por ply) verificados: mostra o selo e, se diverge, o texto "Padrão → Verificada". */
+  badges?: Record<number, { title: string }>
+}
+
+function Cell({ move, ev, active, onSelect, badge }: { move?: MoveAnalysis; ev?: MoveEvidence; active: boolean; onSelect: (p: number) => void; badge?: { title: string } }) {
+  const ref = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (active) ref.current?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+  if (!move) return <span className="move-cell empty" />
+  return (
+    <button
+      ref={ref}
+      className={`move-cell cls-${move.classification} ${active ? 'active' : ''}`}
+      onClick={() => onSelect(move.ply)}
+      title={CLASS_LABEL[move.classification] + (ev?.confidence === 'provisional' ? ' (classe provisória)' : '') + (badge ? ` — ${badge.title}` : '')}
+    >
+      <span className="san">{move.san}</span>
+      <span className="sym" aria-label={CLASS_LABEL[move.classification]}>
+        {CLASS_SYMBOL[move.classification]}
+      </span>
+      {ev?.confidence === 'provisional' && <span className="prov" aria-label="classe provisória">~</span>}
+      {badge && <span className="vbadge" aria-label={badge.title}>✓</span>}
+    </button>
+  )
+}
+
+export function MoveList({ moves, evidences, current, onSelect, badges }: Props) {
+  const rows: { n: number; w?: MoveAnalysis; b?: MoveAnalysis }[] = []
+  for (const m of moves) {
+    const n = Math.ceil(m.ply / 2)
+    rows[n - 1] ??= { n }
+    rows[n - 1][m.color] = m
+  }
+  return (
+    <div className="movelist" role="list">
+      {rows.map((r) => (
+        <div className="move-row" key={r.n} role="listitem">
+          <span className="move-num">{r.n}.</span>
+          <Cell move={r.w} ev={r.w && evidences[r.w.ply - 1]} active={r.w?.ply === current} onSelect={onSelect} badge={r.w && badges?.[r.w.ply]} />
+          <Cell move={r.b} ev={r.b && evidences[r.b.ply - 1]} active={r.b?.ply === current} onSelect={onSelect} badge={r.b && badges?.[r.b.ply]} />
+        </div>
+      ))}
+    </div>
+  )
+}

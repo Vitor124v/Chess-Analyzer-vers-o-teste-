@@ -1,0 +1,13 @@
+Etapa 4.2-B (com correção pós-auditoria T22) — evidência de integridade (resumo; evidências completas na entrega)
+
+Procedimento: backup antes (pre-4.2b.tgz); desenvolvimento e todos os comandos numa cópia isolada fora do projeto
+(Node v22.23.4, npm 10.9.9, `npm ci` independente, sem node_modules/dist/e2e-shots copiados); só depois os 9 arquivos
+foram copiados para o projeto. A correção alterou apenas `src/core/openings/positionKey.ts`, o teste e a documentação (arquivos da própria etapa).
+
+Antes x depois no projeto (integrity.py, somente leitura):
+- anexo congelado: 287/287 arquivos com SHA-256 idêntico (0 divergências, 0 remoções), antes e depois;
+- dist, e2e-shots, node_modules: conteúdo e metadados idênticos (nada tocado);
+- arquivos fora do anexo: nenhum removido; novos = exatamente os 9 desta etapa;
+- 4.2-A: os 23 arquivos fora do anexo seguem intactos.
+Holdout: não aberto, não lido, não usado; só a integridade por SHA-256 via anexo. Registro de abertura do holdout inexistente.
+Gate G-D7 (6/6) e rastros: relatório e `gate-evidencias.tgz` entregues junto (fora do projeto).

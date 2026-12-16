@@ -1,0 +1,54 @@
+import { Chessground } from 'chessground'
+import type { Api } from 'chessground/api'
+import type { DrawShape } from 'chessground/draw'
+import type { Key } from 'chessground/types'
+import { useEffect, useRef } from 'react'
+import 'chessground/assets/chessground.base.css'
+import 'chessground/assets/chessground.brown.css'
+import 'chessground/assets/chessground.cburnett.css'
+
+interface Props {
+  fen: string
+  orientation: 'white' | 'black'
+  /** Lance que levou à posição, em UCI (ex.: "e2e4"). */
+  lastMoveUci?: string
+  /** Seta com o melhor lance do motor, em UCI. */
+  bestMoveUci?: string | null
+}
+
+const toKeys = (uci?: string | null): Key[] | undefined =>
+  uci && uci.length >= 4 ? [uci.slice(0, 2) as Key, uci.slice(2, 4) as Key] : undefined
+
+/** Tabuleiro somente leitura (chessground, GPLv3). */
+export function Board({ fen, orientation, lastMoveUci, bestMoveUci }: Props) {
+  const host = useRef<HTMLDivElement>(null)
+  const api = useRef<Api | null>(null)
+
+  useEffect(() => {
+    if (!host.current) return
+    api.current = Chessground(host.current, {
+      viewOnly: true,
+      coordinates: true,
+      animation: { enabled: true, duration: 150 },
+    })
+    return () => {
+      api.current?.destroy()
+      api.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    const best = toKeys(bestMoveUci)
+    const shapes: DrawShape[] = best
+      ? [{ orig: best[0], dest: best[1], brush: 'green' }]
+      : []
+    api.current?.set({
+      fen,
+      orientation,
+      lastMove: toKeys(lastMoveUci),
+      drawable: { autoShapes: shapes },
+    })
+  }, [fen, orientation, lastMoveUci, bestMoveUci])
+
+  return <div className="board" ref={host} />
+}

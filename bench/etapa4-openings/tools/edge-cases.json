@@ -1,0 +1,30 @@
+{
+  "comment": "Casos de borda comparados entre chess.js e python-chess. 'fen' = posição dada; 'sans' = lances a partir da posição inicial. 'kind': ep (en passant), castle (roque), inconsistent (FEN incoerente, fora do escopo).",
+  "cases": [
+    { "id": "ep01_legal_fen_preto_captura", "kind": "ep", "fen": "rnbqkbnr/pppp1ppp/8/8/3Pp3/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 3" },
+    { "id": "ep02_ilegal_sem_peao_vizinho", "kind": "ep", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1" },
+    { "id": "ep03_ilegal_cravada_horizontal", "kind": "ep", "fen": "8/8/8/8/k2pP2R/8/8/4K3 b - e3 0 1" },
+    { "id": "ep04_legal_jogado_brancas", "kind": "ep", "sans": ["e4", "a6", "e5", "d5"] },
+    { "id": "ep05_ilegal_jogado_sem_vizinho", "kind": "ep", "sans": ["e4", "a6", "Nf3", "d5"] },
+    { "id": "ep06_legal_jogado_pretas", "kind": "ep", "sans": ["a3", "d5", "a4", "d4", "e4"] },
+    { "id": "ep07_legal_captura_pela_esquerda", "kind": "ep", "sans": ["d4", "a6", "d5", "c5"] },
+    { "id": "ep08_legal_captura_pela_direita", "kind": "ep", "sans": ["d4", "a6", "d5", "e5"] },
+    { "id": "ep09_ilegal_cravada_diagonal", "kind": "ep", "fen": "4k2b/8/8/3pP3/8/8/1K6/8 w - d6 0 1" },
+    { "id": "ep11_ilegal_cravada_horizontal_brancas", "kind": "ep", "fen": "4k3/8/8/2KpP2q/8/8/8/8 w - d6 0 1" },
+    { "id": "ep10_mesma_disposicao_A_com_ep", "kind": "ep", "sans": ["e4", "a6", "e5", "d5"] },
+    { "id": "ep10_mesma_disposicao_B_sem_ep", "kind": "ep", "sans": ["e4", "d5", "e5", "a6"] },
+    { "id": "ca01_completo", "kind": "castle", "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1" },
+    { "id": "ca02_sem_roque", "kind": "castle", "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w - - 0 1" },
+    { "id": "ca03_so_Q_e_k", "kind": "castle", "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w Qk - 0 1" },
+    { "id": "ca04_rei_move_e_volta", "kind": "castle", "sans": ["e4", "e5", "Ke2", "Ke7", "Ke1", "Ke8"] },
+    { "id": "ca05_cavalos_saem_e_voltam", "kind": "castle", "sans": ["e4", "e5", "Nf3", "Nf6", "Ng1", "Ng8"] },
+    { "id": "ca06_torre_h_move_e_volta", "kind": "castle", "sans": ["h4", "h5", "Rh3", "Rh6", "Rh1", "Rh8"] },
+    { "id": "ca07_torre_a_move_e_volta", "kind": "castle", "sans": ["a4", "a5", "Ra3", "Ra6", "Ra1", "Ra8"] },
+    { "id": "ca08_roque_curto_brancas_jogado", "kind": "castle", "sans": ["e4", "e5", "Nf3", "Nf6", "Bc4", "Bc5", "O-O"] },
+    { "id": "ca09_roque_longo_pretas_jogado", "kind": "castle", "sans": ["d4", "d5", "Nc3", "Nc6", "Bf4", "Bf5", "Qd2", "Qd7", "O-O-O", "O-O-O"] },
+    { "id": "ca10_torre_a8_capturada_na_casa", "kind": "castle", "sans": ["g3", "b6", "Bg2", "Bb7", "Bxb7", "Nc6", "Bxa8"] },
+    { "id": "ca11_ambos_perdem_so_torre_h", "kind": "castle", "sans": ["h4", "h5", "Rh3", "Rh6"] },
+    { "id": "ca12_so_Q_e_k_em_FEN_vs_jogo", "kind": "castle", "fen": "r3k2r/8/8/8/8/8/8/R3K2R b Qk - 0 1" },
+    { "id": "in01_roque_declarado_sem_torre_h", "kind": "inconsistent", "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K1N1 w KQkq - 0 1" }
+  ]
+}

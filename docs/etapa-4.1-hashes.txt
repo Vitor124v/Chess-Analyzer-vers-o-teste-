@@ -1,0 +1,17 @@
+Comparação SHA-256 — Etapa 4.1 revisão 3
+
+A) contra o estado pré-4.1 (após 4.0 rev1): 283 arquivos; alterados: 0; removidos: 0; acrescentados: 7 (+ este relatório de hashes)
+  ACRESCENTADO ./docs/etapa-4.1.md
+  ACRESCENTADO ./src/core/labels/computeLabels.ts
+  ACRESCENTADO ./src/core/labels/identity.ts
+  ACRESCENTADO ./src/core/labels/index.ts
+  ACRESCENTADO ./src/core/labels/registry.ts
+  ACRESCENTADO ./src/core/labels/types.ts
+  ACRESCENTADO ./tests/labels-4.1.test.ts
+
+B) contra a revisão 2: alterados 3; removidos 0; acrescentados 0
+  ALTERADO ./docs/etapa-4.1.md
+  ALTERADO ./src/core/labels/identity.ts
+  ALTERADO ./tests/labels-4.1.test.ts
+
+C) arquivos congelados (src/core/analysis, verification [inclui hash.ts/standardIdentity], verifier, engine, public/sw.js, vite.config.ts): 26; diferentes: 0
