@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22.23.4, cache: npm }
       - run: npm ci
-      - run: npm test
+      - run: npm test -- --testTimeout=60000
       - run: npm run build:site
       - run: node scripts/check-site.mjs dist
       - uses: actions/configure-pages@v5

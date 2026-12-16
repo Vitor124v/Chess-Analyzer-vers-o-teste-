@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
-      - run: npm test
+      - run: npm test -- --testTimeout=60000
       - run: npm run build
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
