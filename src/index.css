@@ -11,6 +11,7 @@
   --c-best: #3f8f3a;
   --c-excellent: #6aa84f;
   --c-good: #7a8a6a;
+  --c-book: #b08968;
   --c-inaccuracy: #d9a21b;
   --c-mistake: #e27a1f;
   --c-blunder: #c62828;
@@ -135,7 +136,7 @@ progress { flex: 1 1 200px; height: 14px; accent-color: var(--accent); }
 
 .cls-brilliant { --c: var(--c-brilliant); } .cls-best { --c: var(--c-best); } .cls-excellent { --c: var(--c-excellent); }
 .cls-good { --c: var(--c-good); } .cls-inaccuracy { --c: var(--c-inaccuracy); } .cls-mistake { --c: var(--c-mistake); }
-.cls-blunder { --c: var(--c-blunder); }
+.cls-blunder { --c: var(--c-blunder); } .cls-book { --c: var(--c-book); }
 .move-cell .sym, .movecard .sym, .counts .sym { color: var(--c, var(--muted)); }
 .movecard[class*='cls-'] { border-left-color: var(--c); }
 .counts tr[class*='cls-'] .cname { color: var(--text); }
@@ -183,3 +184,4 @@ progress { flex: 1 1 200px; height: 14px; accent-color: var(--accent); }
 .board-wrap .cg-wrap coords.files coord { text-align: right; padding-right: 3px; }
 .board-wrap .cg-wrap coords.ranks { left: 2px; top: 0; height: 100%; width: 12px; }
 .board-wrap .cg-wrap coords.ranks coord { transform: none; padding-top: 2px; }
+.book-opening { margin: .15rem 0 0; }
