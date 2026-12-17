@@ -8,6 +8,8 @@ import { EvalGraph } from './EvalGraph.tsx'
 import { MoveList } from './MoveList.tsx'
 import { Summary } from './Summary.tsx'
 import { bookInfo } from './bookDisplay.ts'
+import { CoachNote, CriticalMoments } from './Coach.tsx'
+import { coachLines, criticalMoments } from './coach.ts'
 import { VerifyControls, type ViewMode } from './VerifyControls.tsx'
 import { GameVerifyController, type GvOptions } from './gameVerifyController.ts'
 import type { VerifierController } from './verifierController.ts'
@@ -86,6 +88,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
     return out
   }, [verified, v])
   const evidence = ply > 0 ? shownEvidences[ply - 1] : undefined
+  const moments = useMemo(() => criticalMoments(shownMoves, book.bookPlies), [shownMoves, book.bookPlies])
   const stdPosition = analysis.positions[ply]
   const position = verified && v ? (v.positions[stdPosition.fen] ?? stdPosition) : stdPosition
   const stdMove = ply > 0 ? analysis.moves[ply - 1] : undefined
@@ -160,6 +163,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
                 {verified && !vm && (
                   <div className="muted small">Este lance não foi reverificado: vale a classe padrão.</div>
                 )}
+                <CoachNote lines={coachLines(move, ply <= book.bookPlies)} />
                 {ply <= book.bookPlies ? (
                   <div className="muted small">
                     Lance dentro de uma abertura catalogada (base Lichess). Pelo motor, este lance seria: {CLASS_LABEL[move.classification]}.
@@ -194,6 +198,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
         </div>
 
         <aside className="side-col">
+          <CriticalMoments items={moments} current={ply} onSelect={(p) => { go(p); document.querySelector('.board-wrap')?.scrollIntoView({ block: 'start' }) }} />
           <Summary analysis={analysis} headers={game.headers} bookPlies={book.bookPlies} />
           {gv && verifier && (
             <VerifyControls

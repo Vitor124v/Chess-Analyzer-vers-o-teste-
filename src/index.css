@@ -251,3 +251,18 @@ select { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 .evalbar { width: 28px; } .evalbar-label { font-size: 9px; letter-spacing: -.03em; }
 @media (max-width: 600px) { .panel .btn.primary { width: 100%; } }
+
+/* Treinador */
+.coach { margin-top: .35rem; padding: .55rem .7rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.coach-head { font-weight: 700; font-size: .85rem; margin-bottom: .15rem; }
+.coach-line { margin: .2rem 0; }
+.critical { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: .85rem 1rem; margin-bottom: 1rem; }
+.critical h3 { margin: 0 0 .4rem; }
+.critical ul { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .4rem; }
+.crit-btn { width: 100%; justify-content: space-between; gap: .5rem; flex-wrap: wrap; text-align: left; }
+.crit-btn.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.crit-n { font-weight: 700; }
+.side-col > .critical { order: 1; }
+.side-col > .summary { order: 2; }
+.side-col > .movelist { order: 3; }
+@media (min-width: 900px) { .side-col > .critical, .side-col > .summary, .side-col > .movelist { order: 0; } }
