@@ -1,10 +1,13 @@
+import { BUILD_ID } from './buildInfo.ts'
+
 /** Preencha com o endereço público do código-fonte antes de distribuir o app (exigência da GPLv3). */
-export const SOURCE_URL = ''
+export const SOURCE_URL = 'https://github.com/Vitor124v/Chess-Analyzer-vers-o-teste-/tree/fonte-rev1'
 
 export function About() {
   return (
     <section className="panel">
       <h2>Sobre</h2>
+      <p className="muted small">Versão instalada: {BUILD_ID}</p>
       <p>
         <strong>Chess Analyzer</strong> analisa partidas de xadrez no seu próprio dispositivo,
         gratuitamente e sem cadastro. Nenhuma partida é enviada para servidores.

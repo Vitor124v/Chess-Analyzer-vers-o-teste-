@@ -430,7 +430,9 @@ describe('4.2-B T14–T16 — isolamento estático, linguagem e UTF-8', () => {
     const importsIdentity = layerFiles.flatMap((f) => [...read(join(OPEN_DIR, f)).matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\.\/labels\/([^']+)'/g)].map((m) => [f, m[1]?.trim(), m[2]]))
     expect(importsIdentity).toEqual([['identifyOpening.ts', 'fullAnalysisIdentity', 'identity.ts']])
   })
-  it('T14: nenhum arquivo do projeto fora da camada e do teste importa a camada; a camada de rótulos não a importa', () => {
+  it('T14: nenhum arquivo do projeto fora da camada e do teste importa a camada, salvo a ponte de exibição do app (um arquivo, só o index); a camada de rótulos não a importa', () => {
+    // Emenda (ligação mínima de "Livro" no app): src/ui/bookDisplay.ts é o ÚNICO importador permitido e só pode importar o index da camada.
+    const bridge = join(ROOT, 'src/ui/bookDisplay.ts')
     const hits: string[] = []
     for (const d of ['src', 'scripts', 'tests', 'bench']) {
       for (const p of walk(join(ROOT, d))) {
@@ -438,7 +440,7 @@ describe('4.2-B T14–T16 — isolamento estático, linguagem e UTF-8', () => {
         for (const s of specifiers(read(p))) if (s.startsWith('.') && resolve(dirname(p), s).startsWith(OPEN_DIR)) hits.push(`${p} -> ${s}`)
       }
     }
-    expect(hits).toEqual([])
+    expect(hits).toEqual([`${bridge} -> ../core/openings/index.ts`])
     const labelsDir = join(ROOT, 'src', 'core', 'lab' + 'els')
     for (const p of walk(labelsDir)) for (const s of specifiers(read(p))) expect(s.startsWith('.') && resolve(dirname(p), s).startsWith(OPEN_DIR), `${p}: ${s}`).toBe(false)
   })

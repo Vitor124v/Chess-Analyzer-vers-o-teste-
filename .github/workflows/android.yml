@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
+      - run: echo "export const BUILD_ID = 'APK #${{ github.run_number }} · ${GITHUB_SHA::7}'" > src/ui/buildInfo.ts
       - run: npm test -- --testTimeout=60000
       - run: npm run build
       - run: npx cap sync android

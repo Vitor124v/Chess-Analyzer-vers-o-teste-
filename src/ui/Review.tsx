@@ -7,6 +7,7 @@ import { EvalBar } from './EvalBar.tsx'
 import { EvalGraph } from './EvalGraph.tsx'
 import { MoveList } from './MoveList.tsx'
 import { Summary } from './Summary.tsx'
+import { bookInfo } from './bookDisplay.ts'
 import { VerifyControls, type ViewMode } from './VerifyControls.tsx'
 import { GameVerifyController, type GvOptions } from './gameVerifyController.ts'
 import type { VerifierController } from './verifierController.ts'
@@ -60,6 +61,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
     () => analysis.moves.map((m, i) => moveEvidence(m, analysis.positions[i], analysis.positions[i + 1])),
     [analysis],
   )
+  const book = useMemo(() => bookInfo(analysis), [analysis])
   const v = analysis.verification
   // Visão "Verificada": só vale se há lances verificados; lances não verificados seguem com a classe padrão.
   const verified = mode === 'verified' && !!v && v.moves.length > 0
@@ -106,6 +108,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
               .filter((s) => s && s !== '?')
               .join(' · ')}
           </p>
+          {book.name && <p className="small book-opening">📖 {book.name} <span className="muted">({book.eco})</span></p>}
         </div>
       </header>
 
@@ -133,13 +136,13 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
             </label>
           </div>
 
-          <div className={`movecard ${move ? `cls-${move.classification}` : ''}`}>
+          <div className={`movecard ${move ? `cls-${ply <= book.bookPlies ? 'book' : move.classification}` : ''}`}>
             {move ? (
               <>
                 <div className="movecard-title">
-                  <span className="sym">{CLASS_SYMBOL[move.classification]}</span>
-                  <strong>{move.san}</strong> — {CLASS_LABEL[move.classification]}
-                  {move.sacrifice && move.classification !== 'brilliant' ? ' (com sacrifício)' : ''}
+                  <span className="sym">{ply <= book.bookPlies ? '📖' : CLASS_SYMBOL[move.classification]}</span>
+                  <strong>{move.san}</strong> — {ply <= book.bookPlies ? 'Livro' : CLASS_LABEL[move.classification]}
+                  {!(ply <= book.bookPlies) && move.sacrifice && move.classification !== 'brilliant' ? ' (com sacrifício)' : ''}
                 </div>
                 <div className="small">
                   {move.bestMoveSan ? (
@@ -157,7 +160,13 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
                 {verified && !vm && (
                   <div className="muted small">Este lance não foi reverificado: vale a classe padrão.</div>
                 )}
-                <div className="muted small">{CLASS_DESCRIPTION[move.classification]}</div>
+                {ply <= book.bookPlies ? (
+                  <div className="muted small">
+                    Lance dentro de uma abertura catalogada (base Lichess). Pelo motor, este lance seria: {CLASS_LABEL[move.classification]}.
+                  </div>
+                ) : (
+                  <div className="muted small">{CLASS_DESCRIPTION[move.classification]}</div>
+                )}
                 {evidence && (
                   <div className="evidence small">
                     <span className={`ev ev-${evidence.level}`}>{EVIDENCE_LABEL[evidence.level]}</span>
@@ -185,14 +194,14 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
         </div>
 
         <aside className="side-col">
-          <Summary analysis={analysis} headers={game.headers} />
+          <Summary analysis={analysis} headers={game.headers} bookPlies={book.bookPlies} />
           {gv && verifier && (
             <VerifyControls
               analysis={analysis} gv={gv} panel={verifier.panel} mode={mode} onMode={setMode}
               onResult={(a) => { onAnalysisChange?.(a) }} onOpenVerifier={onOpenVerifier}
             />
           )}
-          <MoveList moves={shownMoves} evidences={shownEvidences} current={ply} onSelect={go} badges={badges} />
+          <MoveList moves={shownMoves} evidences={shownEvidences} current={ply} onSelect={go} badges={badges} bookPlies={book.bookPlies} />
         </aside>
       </div>
     </div>
