@@ -266,3 +266,17 @@ select { border-radius: 12px; }
 .side-col > .summary { order: 2; }
 .side-col > .movelist { order: 3; }
 @media (min-width: 900px) { .side-col > .critical, .side-col > .summary, .side-col > .movelist { order: 0; } }
+
+/* Chess Analyzer Coach */
+.coach-panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: .9rem 1rem; margin-top: .75rem; border-left: 6px solid var(--accent); }
+.coach-top { display: grid; grid-template-columns: 48px 1fr; gap: .6rem; align-items: center; }
+.coach-avatar { width: 48px; height: 48px; }
+.coach-class { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .65rem .15rem .25rem; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, var(--c, var(--muted)) 16%, transparent); }
+.coach-headline { margin: .6rem 0 .2rem; font-size: 1.1rem; }
+.coach-sec { margin: .5rem 0; }
+.coach-sec p { margin: .1rem 0 0; }
+.coach-sec-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-2); font-weight: 700; }
+.coach-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.coach-actions .btn.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.coach-preview { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; margin-top: .5rem; }
+.coach-foot { margin-top: .6rem; }

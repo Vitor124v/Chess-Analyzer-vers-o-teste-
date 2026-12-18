@@ -8,8 +8,9 @@ import { EvalGraph } from './EvalGraph.tsx'
 import { MoveList } from './MoveList.tsx'
 import { Summary } from './Summary.tsx'
 import { bookInfo } from './bookDisplay.ts'
-import { CoachNote, CriticalMoments } from './Coach.tsx'
-import { coachLines, criticalMoments } from './coach.ts'
+import { CoachPanel, type CoachBoardState } from './CoachPanel.tsx'
+import { CriticalMoments } from './Coach.tsx'
+import { criticalMoments } from './coach.ts'
 import { VerifyControls, type ViewMode } from './VerifyControls.tsx'
 import { GameVerifyController, type GvOptions } from './gameVerifyController.ts'
 import type { VerifierController } from './verifierController.ts'
@@ -33,6 +34,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
   const total = game.moves.length
   const [ply, setPly] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const [coachBoard, setCoachBoard] = useState<CoachBoardState | null>(null)
   const [arrow, setArrow] = useState(true)
   const [mode, setMode] = useState<ViewMode>('standard')
   // Dependências são os campos, não o objeto `verifier` (o pai pode recriá-lo a cada render sem trocar o instalador).
@@ -120,10 +122,11 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
           <div className="board-wrap">
             <EvalBar position={position} orientation={orientation} />
             <Board
-              fen={stdPosition.fen}
+              fen={coachBoard?.fen ?? stdPosition.fen}
               orientation={orientation}
-              lastMoveUci={stdMove?.uci}
-              bestMoveUci={arrow ? position.bestMove : null}
+              lastMoveUci={coachBoard?.fen ? coachBoard.uci : stdMove?.uci}
+              bestMoveUci={arrow && !coachBoard?.fen ? position.bestMove : null}
+              shapes={coachBoard?.shapes}
             />
           </div>
 
@@ -163,7 +166,6 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
                 {verified && !vm && (
                   <div className="muted small">Este lance não foi reverificado: vale a classe padrão.</div>
                 )}
-                <CoachNote lines={coachLines(move, ply <= book.bookPlies)} />
                 {ply <= book.bookPlies ? (
                   <div className="muted small">
                     Lance dentro de uma abertura catalogada (base Lichess). Pelo motor, este lance seria: {CLASS_LABEL[move.classification]}.
@@ -193,6 +195,19 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
               </div>
             )}
           </div>
+
+          {move && stdMove && (
+            <CoachPanel
+              key={`${ply}-${move.classification}-${mode}`}
+              analysis={analysis}
+              input={{ index: ply - 1, classification: move.classification, winPctLoss: stdMove.winPctLoss, playedBest: stdMove.playedBest, bestMoveUci: stdMove.bestMoveUci, bestMoveSan: stdMove.bestMoveSan, moverWinPctBefore: stdMove.moverWinPctBefore, moverWinPctAfter: stdMove.moverWinPctAfter, sacrifice: stdMove.sacrifice, uci: stdMove.uci, san: stdMove.san }}
+              bookPlies={book.bookPlies}
+              classLabel={ply <= book.bookPlies ? 'Livro' : CLASS_LABEL[move.classification]}
+              classSymbol={ply <= book.bookPlies ? '📖' : CLASS_SYMBOL[move.classification]}
+              classKey={ply <= book.bookPlies ? 'book' : move.classification}
+              onBoard={setCoachBoard}
+            />
+          )}
 
           <EvalGraph analysis={analysis} current={ply} onSelect={go} />
         </div>
