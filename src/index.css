@@ -280,3 +280,5 @@ select { border-radius: 12px; }
 .coach-actions .btn.on { box-shadow: inset 0 0 0 2px var(--accent); }
 .coach-preview { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; margin-top: .5rem; }
 .coach-foot { margin-top: .6rem; }
+
+.beta-note { margin: 0 0 .75rem; padding: .5rem .75rem; border-left: 3px solid var(--muted); border-radius: 6px; }

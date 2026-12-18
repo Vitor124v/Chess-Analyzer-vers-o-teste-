@@ -116,6 +116,11 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
           {book.name && <p className="small book-opening">📖 {book.name} <span className="muted">({book.eco})</span></p>}
         </div>
       </header>
+      <p className="beta-note small muted">
+        Versão beta para clubes. A análise é do Stockfish em profundidade limitada (cálculo, não verdade absoluta);
+        o treinador explica por regras a partir da linha do motor e marca o que não foi confirmado; nomes de abertura
+        e “Livro” ainda não passaram por auditoria independente.
+      </p>
 
       <div className="review-grid">
         <div className="board-col">
