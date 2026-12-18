@@ -1,7 +1,7 @@
 import { BUILD_ID } from './buildInfo.ts'
 
 /** Preencha com o endereço público do código-fonte antes de distribuir o app (exigência da GPLv3). */
-export const SOURCE_URL = 'https://github.com/Vitor124v/Chess-Analyzer-vers-o-teste-/tree/fonte-rev1'
+export const SOURCE_URL = 'https://github.com/Vitor124v/Chess-Analyzer-vers-o-teste-/tree/v1.0-beta'
 
 export function About() {
   return (
@@ -33,6 +33,26 @@ export function About() {
         é “estável” quando foi a mesma nas últimas 4 profundidades da busca e “provisória” quando mudou
         (marcada com ~). Estável não significa certa: uma análise mais profunda ainda pode mudá-la.{' '}
         <strong>Heurístico</strong>: interpretação do app sobre valores calculados, como “Brilhante”.
+      </p>
+      <h3>Treinador e aberturas</h3>
+      <p className="small">
+        O treinador não é uma inteligência artificial de linguagem: ele monta as explicações por regras, a partir da
+        linha que o Stockfish já calculou. Cada fato tático só é afirmado depois de ser conferido jogando os lances
+        dessa linha; leituras estratégicas (centro, estrutura de peões, segurança do rei) são marcadas como
+        interpretação do app. Quando nada pode ser confirmado, ele diz isso. Os nomes de abertura e o “Livro” usam a
+        base pública do Lichess (chess-openings, domínio público/CC0) e ainda não passaram por auditoria independente.
+      </p>
+      <h3>Privacidade</h3>
+      <p className="small">
+        O app não tem cadastro, não usa servidores próprios e não envia suas partidas nem dados de uso para ninguém:
+        a análise roda no seu aparelho. O histórico fica apenas no armazenamento local do app e some se você
+        desinstalar ou limpar os dados.
+      </p>
+      <h3>Versão beta</h3>
+      <p className="small">
+        Esta é uma versão beta para clubes. Relatos de erro: abra uma issue em{' '}
+        <a href="https://github.com/Vitor124v/Chess-Analyzer-vers-o-teste-/issues">github.com/Vitor124v/Chess-Analyzer-vers-o-teste-/issues</a>{' '}
+        com o PGN da partida e o modelo do celular.
       </p>
       <h3>Licenças</h3>
       <p className="small">

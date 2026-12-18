@@ -17,7 +17,11 @@ export function bookInfo(analysis: GameAnalysis): BookInfo {
   try {
     const o = identifyOpening(analysis)
     if (o.status !== 'identified' || typeof o.matchPly !== 'number' || o.matchPly < 1) return NO_BOOK_INFO
-    return { bookPlies: o.matchPly, name: o.name, eco: o.eco }
+    // Um lance que o motor considera Erro ou Capivarada nunca é mostrado como "Livro", mesmo catalogado na base.
+    const severe = analysis.moves.find((m) => m.ply <= o.matchPly! && (m.classification === 'mistake' || m.classification === 'blunder'))
+    const bookPlies = severe ? severe.ply - 1 : o.matchPly
+    if (bookPlies < 1) return NO_BOOK_INFO
+    return { bookPlies, name: o.name, eco: o.eco }
   } catch {
     return NO_BOOK_INFO
   }
