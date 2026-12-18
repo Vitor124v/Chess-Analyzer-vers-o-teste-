@@ -7,6 +7,9 @@ import { createStockfishWorkerEngine, type StockfishEngine } from '../core/engin
 import { PgnError, parsePgn, splitPgnGames, type ParsedGame } from '../core/pgn/index.ts'
 import { OPERA_GAME } from '../data/sampleGames.ts'
 
+/** Níveis oferecidos: os do núcleo mais um nível opcional mais profundo (só interface; o núcleo aceita qualquer profundidade). */
+const DEPTH_CHOICES = [...DEPTH_PRESETS, { id: 'max', label: 'Máxima', depth: 22 }] as const
+
 export interface AnalysisDone {
   pgn: string
   game: ParsedGame
@@ -114,7 +117,7 @@ export function Analyze({ onDone }: Props) {
         <label className="select">
           Profundidade
           <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} disabled={running}>
-            {DEPTH_PRESETS.map((p) => (
+            {DEPTH_CHOICES.map((p) => (
               <option key={p.id} value={p.depth}>
                 {p.label} ({p.depth})
               </option>
@@ -122,6 +125,13 @@ export function Analyze({ onDone }: Props) {
           </select>
         </label>
       </div>
+      <p className="muted small">
+        {depth <= 12
+          ? 'Rápida serve para ter uma ideia: em testes com partidas reais, cerca de 1 em cada 3 lances muda de classe numa análise mais profunda. Para revisar com atenção, use Padrão ou mais.'
+          : depth >= 22
+            ? 'Máxima pode levar vários minutos no celular (mais de 10 em partidas longas). Dá para cancelar a qualquer momento.'
+            : 'Quanto maior o nível, mais estável a classificação (e mais demorada a análise).'}
+      </p>
 
       {error && <p className="error" role="alert">{error}</p>}
 

@@ -9,7 +9,7 @@
 Instale o APK novo por cima. Isso só mantém seus dados se o APK anterior também for assinado com a chave fixa do projeto (versões de teste antigas exigem desinstalar antes).
 
 ## O que esperar
-- Análise em profundidade 12 a 24: quanto maior, mais lenta e mais confiável. Em celular fraco, comece pela menor.
+- Há três níveis de profundidade: Rápida (12), Padrão (16), Profunda (18) e Máxima (22). Quanto maior, mais lenta e mais estável a classificação. Em celular fraco, comece pela Rápida.
 - É um cálculo do Stockfish, não verdade absoluta. O treinador explica por regras e avisa quando não consegue confirmar algo.
 - Nomes de abertura e "Livro" ainda não passaram por auditoria independente.
 
