@@ -110,7 +110,8 @@ export function explain(ctx: MoveContext): Explanation {
   for (const x of of(pf, 'skewer', 'played')) ideas.push(`Espeto: se ${the(T(x.facts.pinned))} em ${x.facts.x} sair, ${the(T(x.facts.behind))} em ${x.facts.y} fica exposto.`)
   if (of(pf, 'check', 'played').length && !mateFor) ideas.push('Dá xeque, forçando a resposta do adversário.')
   const sac = of(pf, 'sacrifice', 'played')[0]
-  if (sac) ideas.push(`Sacrifício: ${me} aceitam ficar até ${n(sac, 'dip')} pontos abaixo em material${sac.facts.recovers ? ', e a linha do motor recupera o material ou chega ao mate' : ''}.`)
+  if (sac && negative) ideas.push(`Entrega material (até ${n(sac, 'dip')} pontos) e a linha do motor não mostra compensação suficiente.`)
+  else if (sac) ideas.push(`Sacrifício: ${me} aceitam ficar até ${n(sac, 'dip')} pontos abaixo em material${sac.facts.recovers ? ', e a linha do motor recupera o material ou chega ao mate' : ''}.`)
   if (castles) ideas.push(`Roque ${castles.facts.side}: coloca o rei em segurança e conecta as torres.`)
   if (dev) ideas.push(`Desenvolve ${the(T(dev.facts.piece))} para ${dev.facts.to}${n(dev, 'undeveloped') > 0 ? `; ainda ${pl(n(dev, 'undeveloped'), 'resta', 'restam')} ${n(dev, 'undeveloped')} peça${n(dev, 'undeveloped') > 1 ? 's' : ''} menor${n(dev, 'undeveloped') > 1 ? 'es' : ''} por desenvolver` : ''}.`)
   if (ctr) ideas.push(`Ocupa o centro com o peão em ${ctr.facts.square}.`)
