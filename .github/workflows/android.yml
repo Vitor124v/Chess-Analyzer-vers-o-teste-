@@ -38,8 +38,8 @@ jobs:
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: chessanalyzer
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - name: Compila APK de depuração (sem chave fixa)
         if: steps.key.outputs.signed != 'true'
         run: chmod +x gradlew && ./gradlew assembleDebug
