@@ -14,13 +14,15 @@ interface Props {
   lastMoveUci?: string
   /** Seta com o melhor lance do motor, em UCI. */
   bestMoveUci?: string | null
+  /** Desenhos extras do treinador (setas e círculos). */
+  shapes?: DrawShape[]
 }
 
 const toKeys = (uci?: string | null): Key[] | undefined =>
   uci && uci.length >= 4 ? [uci.slice(0, 2) as Key, uci.slice(2, 4) as Key] : undefined
 
 /** Tabuleiro somente leitura (chessground, GPLv3). */
-export function Board({ fen, orientation, lastMoveUci, bestMoveUci }: Props) {
+export function Board({ fen, orientation, lastMoveUci, bestMoveUci, shapes: extra }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
 
@@ -39,16 +41,14 @@ export function Board({ fen, orientation, lastMoveUci, bestMoveUci }: Props) {
 
   useEffect(() => {
     const best = toKeys(bestMoveUci)
-    const shapes: DrawShape[] = best
-      ? [{ orig: best[0], dest: best[1], brush: 'green' }]
-      : []
+    const shapes: DrawShape[] = [...(best ? [{ orig: best[0], dest: best[1], brush: 'green' } as DrawShape] : []), ...(extra ?? [])]
     api.current?.set({
       fen,
       orientation,
       lastMove: toKeys(lastMoveUci),
       drawable: { autoShapes: shapes },
     })
-  }, [fen, orientation, lastMoveUci, bestMoveUci])
+  }, [fen, orientation, lastMoveUci, bestMoveUci, extra])
 
   return <div className="board" ref={host} />
 }
