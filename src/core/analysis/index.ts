@@ -17,3 +17,8 @@ export { STABILITY_WINDOW, evidenceCounts, moveEvidence } from './evidence.ts'
 export type { Confidence, EvidenceCounts, EvidenceLevel, MoveEvidence } from './evidence.ts'
 export { classesByDepth } from './stability.ts'
 export type { DepthClass } from './stability.ts'
+export {
+  BASE_DEPTH, REFINE_DEPTH, CONFIRMED_DEPTH, UNCERTAIN_MARGIN,
+  isUncertain, provisionalPlies, positionsToRefine, refineAnalysis,
+} from './refine.ts'
+export type { RefineOptions } from './refine.ts'

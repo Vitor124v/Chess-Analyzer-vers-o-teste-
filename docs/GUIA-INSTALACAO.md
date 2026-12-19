@@ -9,7 +9,7 @@
 Instale o APK novo por cima. Isso só mantém seus dados se o APK anterior também for assinado com a chave fixa do projeto (versões de teste antigas exigem desinstalar antes).
 
 ## O que esperar
-A profundidade da análise é automática (20 a 22), conforme a velocidade do seu celular; partidas longas podem levar vários minutos e dá para cancelar. Quanto maior a profundidade, mais estável a classificação.
+A análise aparece em poucos segundos (profundidade 16). Depois o app continua em segundo plano e reanalisa em profundidade 22 os lances cuja classe ainda pode mudar; até lá eles ficam marcados com ~. Dá para ler a revisão enquanto isso e parar o refinamento quando quiser.
 - É um cálculo do Stockfish, não verdade absoluta. O treinador explica por regras e avisa quando não consegue confirmar algo.
 - Nomes de abertura e "Livro" ainda não passaram por auditoria independente.
 

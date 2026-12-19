@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { GameAnalysis } from '../core/analysis/index.ts'
-import { formatScore, moveEvidence, type MoveEvidence } from '../core/analysis/index.ts'
+import { formatScore, moveEvidence, provisionalPlies, type MoveEvidence } from '../core/analysis/index.ts'
 import type { ParsedGame } from '../core/pgn/index.ts'
 import { Board } from './Board.tsx'
 import { EvalBar } from './EvalBar.tsx'
@@ -28,9 +28,12 @@ interface Props {
   /** Recebe a análise com a verificação anexada (a parte padrão não é tocada). */
   onAnalysisChange?: (a: GameAnalysis) => void
   onOpenVerifier?: () => void
+  /** Refinamento em andamento (análise mais profunda dos lances incertos). */
+  refining?: { done: number; total: number } | null
+  onCancelRefine?: () => void
 }
 
-export function Review({ game, analysis, onClose, verifier, onAnalysisChange, onOpenVerifier }: Props) {
+export function Review({ game, analysis, onClose, verifier, onAnalysisChange, onOpenVerifier, refining, onCancelRefine }: Props) {
   const total = game.moves.length
   const [ply, setPly] = useState(0)
   const [flipped, setFlipped] = useState(false)
@@ -66,6 +69,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
     [analysis],
   )
   const book = useMemo(() => bookInfo(analysis), [analysis])
+  const provisional = useMemo(() => provisionalPlies(analysis), [analysis])
   const v = analysis.verification
   // Visão "Verificada": só vale se há lances verificados; lances não verificados seguem com a classe padrão.
   const verified = mode === 'verified' && !!v && v.moves.length > 0
@@ -116,6 +120,14 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
           {book.name && <p className="small book-opening">📖 {book.name} <span className="muted">({book.eco})</span></p>}
         </div>
       </header>
+      {(refining || provisional.size > 0) && (
+        <p className="refine-note small" role="status">
+          {refining
+            ? <>Refinando: reanalisando em profundidade mais alta os lances incertos ({refining.done} de {refining.total}). Os marcados com <b>~</b> ainda podem mudar de classe. </>
+            : <>{provisional.size} lance{provisional.size > 1 ? 's' : ''} marcado{provisional.size > 1 ? 's' : ''} com <b>~</b> não {provisional.size > 1 ? 'foram' : 'foi'} reanalisado{provisional.size > 1 ? 's' : ''} em profundidade maior e a classe pode mudar. </>}
+          {refining && onCancelRefine && <button className="link" onClick={onCancelRefine}>Parar refinamento</button>}
+        </p>
+      )}
       <p className="beta-note small muted">
         Versão beta para clubes. A análise é do Stockfish em profundidade limitada (cálculo, não verdade absoluta);
         o treinador explica por regras a partir da linha do motor e marca o que não foi confirmado; nomes de abertura
@@ -226,7 +238,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
               onResult={(a) => { onAnalysisChange?.(a) }} onOpenVerifier={onOpenVerifier}
             />
           )}
-          <MoveList moves={shownMoves} evidences={shownEvidences} current={ply} onSelect={go} badges={badges} bookPlies={book.bookPlies} />
+          <MoveList moves={shownMoves} evidences={shownEvidences} current={ply} onSelect={go} badges={badges} bookPlies={book.bookPlies} provisional={provisional} />
         </aside>
       </div>
     </div>

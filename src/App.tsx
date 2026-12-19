@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from 'react'
-import type { GameAnalysis } from './core/analysis/index.ts'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { AnalysisCancelledError, positionsToRefine, refineAnalysis, type GameAnalysis } from './core/analysis/index.ts'
+import { createStockfishWorkerEngine } from './core/engine/index.ts'
 import { parsePgn, type ParsedGame } from './core/pgn/index.ts'
 import { GameStore, newId, type SavedGame } from './core/storage/index.ts'
 import { About } from './ui/About.tsx'
@@ -19,6 +20,44 @@ export default function App() {
   const [open, setOpen] = useState<Open | null>(null)
   const [historyKey, setHistoryKey] = useState(0)
   const [notice, setNotice] = useState<string | null>(null)
+  const [refining, setRefining] = useState<{ id: string; done: number; total: number } | null>(null)
+  const refineAbort = useRef<AbortController | null>(null)
+
+  /** Segunda fase: reanalisa em profundidade maior os lances incertos, em segundo plano, e atualiza a tela e o histórico. */
+  const startRefine = useCallback(
+    async (id: string, game: ParsedGame, base: GameAnalysis) => {
+      const total = positionsToRefine(base).length
+      if (total === 0) return
+      refineAbort.current?.abort()
+      const controller = new AbortController()
+      refineAbort.current = controller
+      setRefining({ id, done: 0, total })
+      let engine: ReturnType<typeof createStockfishWorkerEngine> | null = null
+      let latest = base
+      try {
+        engine = createStockfishWorkerEngine()
+        latest = await refineAnalysis(game, base, engine, {
+          signal: controller.signal,
+          onStep: (a, done, tot) => {
+            latest = a
+            setOpen((o) => (o && o.id === id ? { ...o, analysis: a } : o))
+            setRefining({ id, done, total: tot })
+          },
+        })
+      } catch (e) {
+        if (!(e instanceof AnalysisCancelledError)) setNotice('O refinamento em profundidade maior foi interrompido; a análise rápida continua válida.')
+      } finally {
+        engine?.terminate()
+        if (refineAbort.current === controller) refineAbort.current = null
+        setRefining((r) => (r && r.id === id ? null : r))
+        try {
+          const saved = await store.get(id)
+          if (saved && latest !== base) await store.save({ ...saved, analysis: latest })
+        } catch { /* histórico indisponível: a tela já tem o resultado */ }
+      }
+    },
+    [store],
+  )
 
   const onDone = useCallback(
     async ({ pgn, game, analysis }: AnalysisDone) => {
@@ -31,8 +70,9 @@ export default function App() {
       } catch {
         setNotice('A análise foi concluída, mas não foi possível salvá-la no histórico deste navegador.')
       }
+      void startRefine(id, game, analysis)
     },
-    [store],
+    [store, startRefine],
   )
 
   const openSaved = (saved: SavedGame) => {
@@ -85,6 +125,8 @@ export default function App() {
             verifier={{ installer: verifier.installer, panel: verifier.controller }}
             onAnalysisChange={(a) => void updateAnalysis(open.id, a)}
             onOpenVerifier={() => { setTab('verifier'); setOpen(null) }}
+            refining={refining && refining.id === open.id ? refining : null}
+            onCancelRefine={() => refineAbort.current?.abort()}
           />
         ) : tab === 'analyze' ? (
           <Analyze onDone={(r) => void onDone(r)} />

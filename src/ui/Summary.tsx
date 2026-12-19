@@ -64,7 +64,7 @@ export function Summary({ analysis, headers, bookPlies = 0 }: { analysis: GameAn
         Provado = decorre das regras do jogo · Calculado = valor do Stockfish · Heurístico = interpretação do app.
       </p>
       <p className="muted small">
-        {analysis.engine} · profundidade {analysis.depth}. A precisão de cada lance e a
+        {analysis.engine} · profundidade {analysis.depth}{(() => { const n = analysis.positions.filter((p) => p.depth >= 20).length; return n > 0 ? ` (${n} posições reanalisadas em profundidade ${Math.max(...analysis.positions.map((p) => p.depth))})` : '' })()}. A precisão de cada lance e a
         classificação seguem a chance de vitória estimada pelo motor; a nota da partida é a média simples
         da precisão dos lances.
       </p>

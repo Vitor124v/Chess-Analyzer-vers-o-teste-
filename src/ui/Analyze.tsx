@@ -1,12 +1,11 @@
 import { useRef, useState } from 'react'
 import {
-  AnalysisCancelledError, analyzeGame,
+  AnalysisCancelledError, analyzeGame, BASE_DEPTH,
   type GameAnalysis,
 } from '../core/analysis/index.ts'
 import { createStockfishWorkerEngine, type StockfishEngine } from '../core/engine/index.ts'
 import { PgnError, parsePgn, splitPgnGames, type ParsedGame } from '../core/pgn/index.ts'
 import { OPERA_GAME } from '../data/sampleGames.ts'
-import { estimateMs, pickDepth, samplePositions } from './autoDepth.ts'
 
 export interface AnalysisDone {
   pgn: string
@@ -22,7 +21,6 @@ export function Analyze({ onDone }: Props) {
   const [text, setText] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
-  const [status, setStatus] = useState<string | null>(null)
   const abort = useRef<AbortController | null>(null)
   const running = progress !== null
 
@@ -56,26 +54,8 @@ export function Analyze({ onDone }: Props) {
     let engine: StockfishEngine | null = null
     try {
       engine = createStockfishWorkerEngine()
-      let useDepth = 20
-      {
-        // Automática: mede a velocidade em 3 posições da partida (profundidade 16) e escolhe de 20 a 22.
-        setStatus('Medindo a velocidade do seu aparelho…')
-        try {
-          const sample = samplePositions([game.startFen, ...game.moves.map((m) => m.fenAfter)])
-          const t0 = performance.now()
-          for (const fen of sample) await engine.analyze(fen, { depth: 16, multiPv: 1, signal: controller.signal })
-          const per = (performance.now() - t0) / sample.length
-          useDepth = pickDepth(per, game.moves.length + 1)
-          const mins = Math.max(1, Math.round(estimateMs(per, game.moves.length + 1, useDepth) / 60000))
-          setStatus(`Profundidade ${useDepth} (automática), tempo estimado: cerca de ${mins} min.`)
-        } catch (e) {
-          if (controller.signal.aborted) throw e
-          useDepth = 20
-          setStatus('Profundidade 20 (automática).')
-        }
-      }
       const analysis = await analyzeGame(game, engine, {
-        depth: useDepth,
+        depth: BASE_DEPTH,
         signal: controller.signal,
         onProgress: (done, total) => setProgress({ done, total }),
       })
@@ -87,7 +67,6 @@ export function Analyze({ onDone }: Props) {
     } finally {
       engine?.terminate()
       abort.current = null
-      setStatus(null)
       setProgress(null)
     }
   }
@@ -133,8 +112,8 @@ export function Analyze({ onDone }: Props) {
         </button>
       </div>
       <p className="muted small">
-        A profundidade é escolhida automaticamente (20 a 22) conforme a velocidade do seu aparelho. Partidas longas
-        podem levar vários minutos; você pode cancelar a qualquer momento.
+        A análise sai primeiro em profundidade 16 (rápida). Em seguida o app reanalisa em profundidade 22, em segundo
+        plano, os lances cuja classe ainda pode mudar; até lá eles aparecem marcados com ~.
       </p>
 
       {error && <p className="error" role="alert">{error}</p>}
@@ -143,7 +122,7 @@ export function Analyze({ onDone }: Props) {
         <div className="progress-wrap">
           <progress value={progress.done} max={progress.total} />
           <span className="small">
-            {status ? `${status} ` : ""}Posição {progress.done} de {progress.total}…
+            Posição {progress.done} de {progress.total}…
           </span>
           <button className="btn ghost" onClick={() => abort.current?.abort()}>Cancelar</button>
         </div>
