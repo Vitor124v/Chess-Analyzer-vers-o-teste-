@@ -5,7 +5,7 @@ describe('profundidade automática', () => {
   it('aparelho rápido e partida curta: vai ao máximo (22)', () => {
     expect(pickDepth(20, 40)).toBe(AUTO_MAX_DEPTH)
   })
-  it('aparelho lento e partida longa: nunca abaixo de 16', () => {
+  it('aparelho lento e partida longa: nunca abaixo de 20', () => {
     expect(pickDepth(5000, 130)).toBe(AUTO_MIN_DEPTH)
   })
   it('é monotônica: mais lento nunca escolhe profundidade maior', () => {
