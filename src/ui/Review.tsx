@@ -3,6 +3,7 @@ import type { GameAnalysis } from '../core/analysis/index.ts'
 import { formatScore, moveEvidence, provisionalPlies, type MoveEvidence } from '../core/analysis/index.ts'
 import type { ParsedGame } from '../core/pgn/index.ts'
 import { Board } from './Board.tsx'
+import { Explore } from './Explore.tsx'
 import { EvalBar } from './EvalBar.tsx'
 import { EvalGraph } from './EvalGraph.tsx'
 import { MoveList } from './MoveList.tsx'
@@ -39,13 +40,14 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
   const [flipped, setFlipped] = useState(false)
   const [coachBoard, setCoachBoard] = useState<CoachBoardState | null>(null)
   const [arrow, setArrow] = useState(true)
+  const [exploring, setExploring] = useState(false)
   const [mode, setMode] = useState<ViewMode>('standard')
   // Dependências são os campos, não o objeto `verifier` (o pai pode recriá-lo a cada render sem trocar o instalador).
   const vInstaller = verifier?.installer, vCreate = verifier?.createEngine
   const gv = useMemo(() => (vInstaller ? new GameVerifyController(vInstaller, { createEngine: vCreate }) : null), [vInstaller, vCreate])
 
   const go = useCallback(
-    (p: number) => setPly(Math.max(0, Math.min(total, p))),
+    (p: number) => { setExploring(false); setPly(Math.max(0, Math.min(total, p))) },
     [total],
   )
 
@@ -136,16 +138,20 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
 
       <div className="review-grid">
         <div className="board-col">
-          <div className="board-wrap">
-            <EvalBar position={position} orientation={orientation} />
-            <Board
-              fen={coachBoard?.fen ?? stdPosition.fen}
-              orientation={orientation}
-              lastMoveUci={coachBoard?.fen ? coachBoard.uci : stdMove?.uci}
-              bestMoveUci={arrow && !coachBoard?.fen ? position.bestMove : null}
-              shapes={coachBoard?.shapes}
-            />
-          </div>
+          {exploring ? (
+            <Explore startFen={stdPosition.fen} startEval={stdPosition} orientation={orientation} onExit={() => setExploring(false)} />
+          ) : (
+            <div className="board-wrap">
+              <EvalBar position={position} orientation={orientation} />
+              <Board
+                fen={coachBoard?.fen ?? stdPosition.fen}
+                orientation={orientation}
+                lastMoveUci={coachBoard?.fen ? coachBoard.uci : stdMove?.uci}
+                bestMoveUci={arrow && !coachBoard?.fen ? position.bestMove : null}
+                shapes={coachBoard?.shapes}
+              />
+            </div>
+          )}
 
           <div className="controls">
             <button className="btn" onClick={() => go(0)} disabled={ply === 0} aria-label="Início">⏮</button>
@@ -153,6 +159,7 @@ export function Review({ game, analysis, onClose, verifier, onAnalysisChange, on
             <button className="btn" onClick={() => go(ply + 1)} disabled={ply === total} aria-label="Próximo lance">▶</button>
             <button className="btn" onClick={() => go(total)} disabled={ply === total} aria-label="Fim">⏭</button>
             <button className="btn ghost" onClick={() => setFlipped((f) => !f)}>⇅ Virar</button>
+            <button className="btn ghost" onClick={() => { setCoachBoard(null); setExploring(true) }} disabled={exploring || !!position.terminal}>🧪 Testar lances</button>
             <label className="check">
               <input type="checkbox" checked={arrow} onChange={(e) => setArrow(e.target.checked)} />
               Seta do motor
